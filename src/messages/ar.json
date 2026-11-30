@@ -5,15 +5,16 @@
     "skills": "المهارات",
     "contact": "تواصل",
     "resume": "السيرة الذاتية",
-    "status": "متاح للعمل عن بُعد"
+    "status": "متاح للعمل عن بُعد (دوام كامل / جزئي)"
   },
   "hero": {
-    "badge": "متاح للتعاقد والتوظيف عن بُعد",
-    "tagline": "مهندس برمجيات متكامل ومؤسس تقني",
+    "badge": "متاح عن بُعد (دوام كامل / جزئي)",
+    "tagline": "مهندس منتجات برمجية (Full-Stack & Frontend)",
     "headline": "أبني منتجات تتوسع.",
-    "subheadline": "مؤسس منصة إقرأ — نظام SaaS تعليمي يخدم أكثر من 1,000 طالب. متخصص في Next.js و TypeScript والأنظمة الموزعة.",
+    "subheadline": "المهندس الرئيسي لمنصة إقرأ — نظام SaaS تعليمي يخدم أكثر من 1,000 طالب. متخصص في Next.js و TypeScript والأنظمة الموزعة.",
     "ctaProjects": "شوف شغلي",
     "ctaResume": "تحميل السيرة الذاتية",
+    "ctaContact": "تواصل معي",
     "quickStats": {
       "experience": "أكثر من 3 سنوات",
       "specialty": "Next.js & TypeScript",

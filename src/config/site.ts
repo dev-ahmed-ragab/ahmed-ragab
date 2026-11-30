@@ -5,16 +5,16 @@ export const siteConfig = {
     ar: "أحمد رجب",
   },
   role: {
-    en: "Full-Stack Product Engineer & Technical Founder",
-    ar: "مهندس منتجات برمجية ومؤسس تقني",
+    en: "Full-Stack & Frontend Product Engineer",
+    ar: "مهندس منتجات برمجية (Full-Stack & Frontend)",
   },
   education: {
     en: "Mechatronics Engineering — Menoufia University (2023 – 2028)",
     ar: "بكالوريوس هندسة ميكاترونكس — كلية الهندسة، جامعة المنوفية (2023 – 2028)",
   },
   title: {
-    en: "Ahmed Ragab — Full-Stack Product Engineer & Technical Founder",
-    ar: "أحمد رجب — مهندس منتجات برمجية ومؤسس تقني",
+    en: "Ahmed Ragab — Full-Stack & Frontend Product Engineer",
+    ar: "أحمد رجب — مهندس منتجات برمجية (Full-Stack & Frontend)",
   },
   description: {
     en: "Full-Stack Product Engineer crafting scalable systems, high-performance web applications, and intuitive digital experiences across Next.js, TypeScript, and modern web architectures.",
@@ -31,8 +31,8 @@ export const siteConfig = {
   status: {
     availableForHire: true,
     badgeText: {
-      en: "Available for High-Impact Remote Contracts",
-      ar: "متاح للتعاقدات وعروض العمل عن بُعد",
+      en: "Available Full-Time / Part-Time Remote",
+      ar: "متاح للعمل عن بُعد (دوام كامل / جزئي)",
     },
   },
   links: {
@@ -51,8 +51,8 @@ export const siteConfig = {
       "Ahmed Ragab",
       "Ahmed Ragab Abdelkareem",
       "Full-Stack Product Engineer",
+      "Frontend Product Engineer",
       "Product Engineer",
-      "Technical Founder",
       "Next.js Developer",
       "React Developer",
       "TypeScript",
@@ -70,7 +70,7 @@ export const siteConfig = {
       "أحمد رجب",
       "أحمد رجب عبد الكريم",
       "مهندس منتجات برمجية",
-      "مؤسس تقني",
+      "مهندس واجهات برمجية",
       "مهندس برمجيات",
       "مطور Next.js",
       "مطور React",

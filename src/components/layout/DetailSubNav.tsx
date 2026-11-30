@@ -12,8 +12,10 @@ import {
   Download,
 } from "lucide-react";
 import { GitHubIcon } from "@/components/ui/BrandIcons";
+import { trackDownloadCV, trackProjectClick } from "@/lib/analytics";
 
 export interface DetailSubNavProps {
+  trackingName?: string;
   backHref: string;
   backLabel: {
     en: string;
@@ -35,6 +37,7 @@ export interface DetailSubNavProps {
 }
 
 export function DetailSubNav({
+  trackingName,
   backHref,
   backLabel,
   liveDemoUrl,
@@ -98,6 +101,9 @@ export function DetailSubNav({
               href={githubUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackProjectClick(trackingName || "Project", "github", githubUrl)
+              }
               title="GitHub Repository"
               className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-200 hover:text-white transition-all shrink-0 cursor-pointer active:scale-95"
             >
@@ -112,6 +118,7 @@ export function DetailSubNav({
               href={cvUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackDownloadCV(locale, "detail_subnav")}
               className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-200 hover:text-white transition-all shrink-0 cursor-pointer active:scale-95"
             >
               <Download className="w-3.5 h-3.5 text-cyan-400" />
@@ -138,6 +145,9 @@ export function DetailSubNav({
               href={liveDemoUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackProjectClick(trackingName || "Project", "demo", liveDemoUrl)
+              }
               className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-xs font-bold shadow-md shadow-cyan-500/25 hover:brightness-110 active:scale-95 transition-all shrink-0 cursor-pointer"
             >
               <span>

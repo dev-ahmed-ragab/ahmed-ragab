@@ -7,6 +7,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { motion, useInView } from "framer-motion";
 import { experiences } from "@/data/experience";
 import { CosmicFlyingSaucer } from "@/components/cosmic/CosmicFlyingSaucer";
+import { trackProjectClick } from "@/lib/analytics";
 import {
   History,
   Rocket,
@@ -384,6 +385,13 @@ export function ExperienceSection() {
                       <div className="flex items-center gap-4 sm:gap-5 pt-1 sm:pt-2 flex-wrap">
                         <Link
                           href={`/${locale}/experience/${caseStudySlug}`}
+                          onClick={() =>
+                            trackProjectClick(
+                              exp.company.en,
+                              "case_study",
+                              `/${locale}/experience/${caseStudySlug}`
+                            )
+                          }
                           className="inline-flex items-center gap-2 min-h-[44px] text-sm sm:text-base font-bold text-white hover:text-cyan-300 transition-colors group/link cursor-pointer"
                         >
                           <span>{isAr ? "الحالة الكاملة" : "Case study"}</span>
@@ -399,6 +407,13 @@ export function ExperienceSection() {
                             href={exp.actionLink.href}
                             target="_blank"
                             rel="noopener noreferrer"
+                            onClick={() =>
+                              trackProjectClick(
+                                exp.company.en,
+                                "demo",
+                                exp.actionLink!.href
+                              )
+                            }
                             className="inline-flex items-center gap-1.5 min-h-[44px] text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-colors"
                           >
                             <span>{exp.actionLink.label[locale]}</span>

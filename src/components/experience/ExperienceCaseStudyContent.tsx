@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ExperienceCaseStudy } from "@/data/experienceCaseStudies";
 import { DetailSubNav } from "@/components/layout/DetailSubNav";
 import { siteConfig } from "@/config/site";
+import { trackProjectClick } from "@/lib/analytics";
 import {
   ArrowLeft,
   ArrowRight,
@@ -66,6 +67,7 @@ export function ExperienceCaseStudyContent({
       {/* 1. TOP STICKY CENTRALIZED ACTION BAR                                */}
       {/* =================================================================== */}
       <DetailSubNav
+        trackingName={caseStudy.client.en}
         backHref="/#experience"
         backLabel={{ en: "Back to Experience", ar: "العودة لسجل الخبرات" }}
         liveDemoUrl={caseStudy.liveUrl}
@@ -120,6 +122,9 @@ export function ExperienceCaseStudyContent({
                 href={caseStudy.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackProjectClick(caseStudy.client.en, "demo", caseStudy.liveUrl)
+                }
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-gradient-to-r from-cyan-600 via-cyan-500 to-emerald-500 hover:brightness-110 shadow-lg shadow-cyan-500/20 transition-all"
               >
                 <span>{isAr ? "زيارة المنصة الحية مباشرة" : "Launch Live Platform"}</span>
@@ -144,6 +149,9 @@ export function ExperienceCaseStudyContent({
                 href={caseStudy.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackProjectClick(caseStudy.client.en, "github", caseStudy.githubUrl)
+                }
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm text-slate-200 border border-white/15 bg-white/5 hover:bg-white/10 transition-all"
               >
                 <Code2 className="w-4 h-4 text-cyan-400" />

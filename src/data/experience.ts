@@ -52,8 +52,8 @@ export const experiences: ExperienceItem[] = [
     id: "iqraa-founder",
     slug: "iqraa",
     role: {
-      en: "Lead Full-Stack Engineer & Technical Founder",
-      ar: "المؤسس التقني وقائد هندسة المنصة",
+      en: "Full-Stack Product Engineer",
+      ar: "مهندس منتجات برمجية متكامل",
     },
     company: {
       en: "Iqraa Platform (iqraa.live)",
@@ -64,8 +64,8 @@ export const experiences: ExperienceItem[] = [
       ar: "القاهرة، مصر",
     },
     period: {
-      en: "2025 – Present",
-      ar: "2025 – حتى الآن",
+      en: "January 2026 – Present",
+      ar: "يناير 2026 – حتى الآن",
     },
     type: "Founder",
     badge: {
@@ -118,8 +118,8 @@ export const experiences: ExperienceItem[] = [
       ar: "تعاقد عن بُعد",
     },
     period: {
-      en: "2025",
-      ar: "2025",
+      en: "July 2025 – June 2026",
+      ar: "يوليو 2025 – يونيو 2026",
     },
     type: "Contract",
     badge: {

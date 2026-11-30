@@ -93,12 +93,12 @@ export const experienceCaseStudies: ExperienceCaseStudy[] = [
       ar: "Iqraa Platform (iqraa.live) · شركة ناشئة رائدة",
     },
     role: {
-      en: "Lead Full-Stack Engineer & Technical Founder",
-      ar: "المؤسس التقني وقائد هندسة المنصة",
+      en: "Full-Stack Product Engineer",
+      ar: "مهندس منتجات برمجية متكامل",
     },
     period: {
-      en: "2025 – Present",
-      ar: "2025 – حتى الآن",
+      en: "January 2026 – Present",
+      ar: "يناير 2026 – حتى الآن",
     },
     location: {
       en: "Cairo, Egypt (Global Cloud)",
@@ -377,8 +377,8 @@ export function calculateIpiWithTemporalDecay(
       ar: "مهندس واجهات ومنتجات برمجية (تعاقد)",
     },
     period: {
-      en: "2025",
-      ar: "2025",
+      en: "July 2025 – June 2026",
+      ar: "يوليو 2025 – يونيو 2026",
     },
     location: {
       en: "Remote Contract",

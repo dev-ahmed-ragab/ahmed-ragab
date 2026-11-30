@@ -83,8 +83,8 @@ export const projects: Project[] = [
       ar: "منصة تعليمية بالذكاء الاصطناعي — أكثر من 1,000 طالب نشط",
     },
     role: {
-      en: "Technical Founder & Lead Architect",
-      ar: "المؤسس التقني وكبير مهندسي المنصة",
+      en: "Full-Stack Product Engineer",
+      ar: "مهندس منتجات برمجية متكامل",
     },
     roleDetails: {
       en: [
@@ -118,7 +118,7 @@ export const projects: Project[] = [
       ar: "مشروع ناشئ تجاري خاص (الكود غير معلن لأسباب تنافسية)",
     },
     pinned: true,
-    featuredYear: "2025 – Present",
+    featuredYear: "Jan 2026 – Present",
     image: "/assets/projects/iqraa-hero-v2.jpg",
     highlights: {
       en: [

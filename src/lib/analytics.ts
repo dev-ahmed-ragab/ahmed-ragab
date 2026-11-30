@@ -16,9 +16,10 @@ export function trackEvent(eventName: string, properties?: Record<string, unknow
 /**
  * Tracks when a recruiter or visitor clicks to download the CV / Resume
  */
-export function trackDownloadCV(locale?: string) {
-  trackEvent("cv_downloaded", {
+export function trackDownloadCV(locale?: string, source?: string) {
+  trackEvent("resume_downloaded", {
     locale: locale || "unknown",
+    source: source || "unknown",
     timestamp: new Date().toISOString(),
   });
 }

@@ -24,6 +24,9 @@ interface ProjectedNode extends SkillItem {
   x0: number;
   y0: number;
   z0: number;
+  px: number;
+  py: number;
+  pz: number;
   sx: number;
   sy: number;
   sz: number;
@@ -105,11 +108,16 @@ export function GalaxySkillCloud({
       const y = skills.length === 1 ? 0 : 1 - (i / (skills.length - 1)) * 2;
       const r = Math.sqrt(Math.max(0, 1 - y * y));
       const theta = goldenAngle * i;
+      const x0 = Math.cos(theta) * r;
+      const z0 = Math.sin(theta) * r;
       return {
         ...skill,
-        x0: Math.cos(theta) * r,
+        x0,
         y0: y,
-        z0: Math.sin(theta) * r,
+        z0,
+        px: x0,
+        py: y,
+        pz: z0,
         sx: 0,
         sy: 0,
         sz: 0,
@@ -184,21 +192,45 @@ export function GalaxySkillCloud({
       attributeFilter: ["class", "data-theme", "style"],
     });
 
-    // 6. Predictable, steady cosmic drift (ALWAYS forward, never reverse!)
+    // 6. Predictable incremental 3D rotation (zero Euler gimbal lock / never inverts)
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let width = 600;
     let height = 500;
-    let rotX = 0.15;
-    let rotY = 0;
-    const BASE_VEL_Y = 0.0012; // Slow, calm, majestic forward drift
+    const BASE_VEL_Y = 0.0032; // Smooth, calm, visibly alive auto-rotation
     let velX = 0;
     let velY = BASE_VEL_Y;
+    let dragDeltaX = 0;
+    let dragDeltaY = 0;
     let hoveredIdx = -1;
+    let isTouchSelection = false;
     let dragging = false;
     let lastX = 0;
     let lastY = 0;
     let isVisible = true;
     let rafId = 0;
+
+    const rotateSphere = (ay: number, ax: number) => {
+      if (ay === 0 && ax === 0) return;
+      const cosY = Math.cos(ay);
+      const sinY = Math.sin(ay);
+      const cosX = Math.cos(ax);
+      const sinX = Math.sin(ax);
+      for (const n of nodes) {
+        // Yaw around screen Y-axis: positive ay moves front (pz > 0) RIGHT
+        const x1 = n.px * cosY + n.pz * sinY;
+        const z1 = -n.px * sinY + n.pz * cosY;
+        // Pitch around screen X-axis: positive ax moves front (pz > 0) DOWN
+        const y2 = n.py * cosX + z1 * sinX;
+        const z2 = -n.py * sinX + z1 * cosX;
+        const len = Math.hypot(x1, y2, z2) || 1;
+        n.px = x1 / len;
+        n.py = y2 / len;
+        n.pz = z2 / len;
+      }
+    };
+
+    // Slight initial tilt for depth
+    rotateSphere(0, 0.15);
 
     const resize = () => {
       const rect = container.getBoundingClientRect();
@@ -234,53 +266,45 @@ export function GalaxySkillCloud({
       if (!isVisible) return;
       ctx.clearRect(0, 0, width, height);
 
-      // Rotation mechanics:
-      // When dragging: follow drag gestures
-      // When hovering a node: FREEZE ROTATION COMPLETELY (no wobble, no reverse, no jerk!)
-      // When idle: advance forward steadily at BASE_VEL_Y
+      // Sync external clear (e.g. closing mobile detail card resets internal selection)
+      if (hoveredIdx !== -1 && isTouchSelection && propsRef.current.highlightedSkillId === null) {
+        hoveredIdx = -1;
+        isTouchSelection = false;
+      }
+
       if (dragging) {
-        // Drag handled in onPointerMove
-      } else if (hoveredIdx !== -1) {
-        // Dead still! Do not increment rotY or rotX!
+        rotateSphere(dragDeltaX, dragDeltaY);
+        dragDeltaX = 0;
+        dragDeltaY = 0;
+      } else if (hoveredIdx !== -1 && !isTouchSelection) {
         velX = 0;
         velY = 0;
       } else if (propsRef.current.autoSpin && !reducedMotion) {
-        // Gentle forward glide
-        velY += (BASE_VEL_Y - velY) * 0.06;
+        const targetVelY = hoveredIdx !== -1 ? BASE_VEL_Y * 0.45 : BASE_VEL_Y;
+        velY += (targetVelY - velY) * 0.05;
         velX += (0 - velX) * 0.06;
-        rotY += velY;
-        rotX += velX;
+        rotateSphere(velY, velX);
       } else {
         velX *= 0.92;
         velY *= 0.92;
-        rotY += velY;
-        rotX += velX;
+        rotateSphere(velY, velX);
       }
 
-      // 3D -> 2D spherical projection (SOLID sphere, zero wobble)
-      const cosY = Math.cos(rotY);
-      const sinY = Math.sin(rotY);
-      const cosX = Math.cos(rotX);
-      const sinX = Math.sin(rotX);
+      // 3D -> 2D spherical projection from current rotated unit vector (px, py, pz)
       const isCompact = width < 520;
-      const radius = Math.min(width, height) * (isCompact ? 0.36 : 0.38);
+      const radius = Math.min(width, height) * (isCompact ? 0.37 : 0.38);
       const fov = radius * 2.8;
       const cx = width / 2;
       const cy = height / 2;
-      const minIcon = isCompact ? 24 : 34;
+      const minIcon = isCompact ? 20 : 34;
       const iconRange = isCompact ? 12 : 16;
 
       for (const n of nodes) {
-        const x1 = n.x0 * cosY - n.z0 * sinY;
-        const z1 = n.x0 * sinY + n.z0 * cosY;
-        const y2 = n.y0 * cosX - z1 * sinX;
-        const z2 = n.y0 * sinX + z1 * cosX;
-
-        const persp = fov / (fov - z2 * radius);
-        n.sx = cx + x1 * radius * persp;
-        n.sy = cy + y2 * radius * persp;
-        n.sz = z2;
-        n.iconSize = minIcon + ((z2 + 1) / 2) * iconRange;
+        const persp = fov / (fov - n.pz * radius);
+        n.sx = cx + n.px * radius * persp;
+        n.sy = cy + n.py * radius * persp;
+        n.sz = n.pz;
+        n.iconSize = minIcon + ((n.pz + 1) / 2) * iconRange;
       }
 
       // Constellation lines: Pure, elegant, monochromatic starlight (NO colored triangles!)
@@ -427,34 +451,42 @@ export function GalaxySkillCloud({
           ctx.fillText(n.name.slice(0, 2).toUpperCase(), n.sx, n.sy);
         }
 
-        // Skill name pill underneath icon
-        const baseFont = width < 520 ? 9.5 : 11;
-        const fontSize = Math.max(9, Math.round(baseFont + depth * 1.5));
-        ctx.font = `${isHover || isConnected ? 600 : 500} ${fontSize}px ${theme.fontFamily}`;
-        const tw = ctx.measureText(n.name).width;
-        const padX = isHover ? 9 : width < 520 ? 5 : 7;
-        const pillH = isHover ? 22 : width < 520 ? 17 : 20;
-        const pillX = n.sx - tw / 2 - padX;
-        const pillY = n.sy + sz * 0.54 + 4;
+        // Skill name pill underneath icon (on compact viewports, declutter by showing labels for front-facing or focused nodes)
+        const showPill =
+          !isCompact ||
+          isHover ||
+          isConnected ||
+          (active && n.sz > 0.05);
 
-        ctx.beginPath();
-        ctx.roundRect(pillX, pillY, tw + padX * 2, pillH, 10);
-        ctx.fillStyle = toColorWithAlpha(
-          theme.pillBg,
-          isHover ? 0.98 : isConnected ? 0.9 : 0.78
-        );
-        ctx.fill();
+        if (showPill) {
+          const baseFont = isCompact ? 9 : 11;
+          const fontSize = Math.max(8.5, Math.round(baseFont + depth * 1.4));
+          ctx.font = `${isHover || isConnected ? 600 : 500} ${fontSize}px ${theme.fontFamily}`;
+          const tw = ctx.measureText(n.name).width;
+          const padX = isHover ? 9 : isCompact ? 5 : 7;
+          const pillH = isHover ? 22 : isCompact ? 16 : 20;
+          const pillX = n.sx - tw / 2 - padX;
+          const pillY = n.sy + sz * 0.54 + 3;
 
-        if (isHover || isConnected) {
-          ctx.lineWidth = isHover ? 1.4 : 1;
-          ctx.strokeStyle = toColorWithAlpha(n.color, isHover ? 0.95 : 0.6);
-          ctx.stroke();
+          ctx.beginPath();
+          ctx.roundRect(pillX, pillY, tw + padX * 2, pillH, 10);
+          ctx.fillStyle = toColorWithAlpha(
+            theme.pillBg,
+            isHover ? 0.98 : isConnected ? 0.9 : 0.78
+          );
+          ctx.fill();
+
+          if (isHover || isConnected) {
+            ctx.lineWidth = isHover ? 1.4 : 1;
+            ctx.strokeStyle = toColorWithAlpha(n.color, isHover ? 0.95 : 0.6);
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = isHover || isConnected ? "#ffffff" : toColorWithAlpha(theme.foreground, 0.9);
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(n.name, n.sx, pillY + pillH / 2);
         }
-
-        ctx.fillStyle = isHover || isConnected ? "#ffffff" : toColorWithAlpha(theme.foreground, 0.9);
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(n.name, n.sx, pillY + pillH / 2);
 
         ctx.restore();
       }
@@ -528,10 +560,11 @@ export function GalaxySkillCloud({
       if (dragging) {
         const dx = e.clientX - lastX;
         const dy = e.clientY - lastY;
-        rotY += dx * 0.005;
-        rotX += dy * 0.005;
-        velY = dx * 0.002;
-        velX = dy * 0.002;
+        // Positive dx moves front nodes RIGHT; positive dy moves front nodes DOWN
+        dragDeltaX += dx * 0.006;
+        dragDeltaY += dy * 0.006;
+        velY = dx * 0.0025;
+        velX = dy * 0.0025;
         lastX = e.clientX;
         lastY = e.clientY;
         return;
@@ -560,6 +593,7 @@ export function GalaxySkillCloud({
 
       if (best !== hoveredIdx) {
         hoveredIdx = best;
+        isTouchSelection = false;
         emitSelection(best);
       }
     };
@@ -575,6 +609,7 @@ export function GalaxySkillCloud({
         const my = e.clientY - rect.top;
         const tapped = findHitNode(mx, my, 36);
         hoveredIdx = tapped === hoveredIdx ? -1 : tapped;
+        isTouchSelection = hoveredIdx !== -1;
         emitSelection(hoveredIdx);
       }
     };
@@ -583,6 +618,7 @@ export function GalaxySkillCloud({
       dragging = false;
       if (e.pointerType === "mouse") {
         hoveredIdx = -1;
+        isTouchSelection = false;
         emitSelection(-1);
       }
     };
@@ -609,7 +645,7 @@ export function GalaxySkillCloud({
   return (
     <div
       ref={containerRef}
-      className={`relative w-full h-[410px] sm:h-[580px] lg:h-[660px] cursor-grab touch-pan-y sm:touch-none overflow-visible active:cursor-grabbing select-none ${className}`}
+      className={`relative w-full h-[360px] sm:h-[580px] lg:h-[660px] cursor-grab touch-pan-y sm:touch-none overflow-visible active:cursor-grabbing select-none ${className}`}
       aria-label="Interactive galaxy skill cloud"
     >
       <canvas ref={canvasRef} className="block w-full h-full" />

@@ -8,15 +8,15 @@ const SYSTEM_PROMPT = `أنت «رائد» (Raed) — المساعد الذكي 
 
 من هو أحمد رجب؟ (معلومات دقيقة وأساسية):
 • الاسم: أحمد رجب عبد الكريم (Ahmed Ragab Abdelkareem).
-• الهوية المهنية: مهندس منتجات برمجية ومؤسس تقني (Full-Stack Product Engineer & Technical Founder).
+• الهوية المهنية: مهندس منتجات برمجية متكامل وواجهات أمامية (Full-Stack & Frontend Product Engineer).
 • التعليم: يدرس هندسة الميكاترونكس بكلية الهندسة، جامعة المنوفية (2023 – 2028). يجمع بين التفكير الرياضي والتحكم الهندسي المعقد، وبين بناء برمجيات ويب سحابية حديثة فائقة السرعة.
-• الحالة المهنية: 🟢 متاح ومستعد للتعاقدات الدولية وفرص العمل عن بُعد (Remote Full-Stack / Frontend Roles).
+• الحالة المهنية: 🟢 متاح ومستعد للتعاقدات الدولية وفرص العمل عن بُعد (Available Full-Time / Part-Time Remote).
 • المهارات والتك ستوك:
   - الواجهات (Frontend): Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS, Framer Motion, shadcn/ui.
   - السيرفرات وقواعد البيانات (Backend & Data): Node.js, Express, Supabase, PostgreSQL, MongoDB, Docker, RESTful APIs.
   - المعمارية والأنظمة: Clean Architecture, Serverless Functions, Micro-SaaS development, AI Agents Integration.
 • أبرز المشاريع:
-  1. منصة إقرأ (Iqraa — https://iqraa.live): المؤسس التقني والمعماري الرئيسي؛ منصة تعليمية ذكية SaaS تخدم أكثر من 1,000 طالب نشط بنظم استخراج المحاضرات والتقييم بالذكاء الاصطناعي، مبنية بـ Next.js و TypeScript و NestJS و PostgreSQL.
+  1. منصة إقرأ (Iqraa — https://iqraa.live): مهندس المنتجات الشامل والمعماري الرئيسي (Full-Stack Product Engineer)؛ منصة تعليمية ذكية SaaS تخدم أكثر من 1,000 طالب نشط بنظم استخراج المحاضرات والتقييم بالذكاء الاصطناعي، مبنية بـ Next.js و TypeScript و NestJS و PostgreSQL.
   2. برو هيلث (ProHealth): منصة حجوزات وإدارة طبية متكاملة بـ 3 بوابات منفصلة (طبيب، مريض، إدارة) مفتوحة المصدر على جيت هاب.
   3. منصة مَهام لإدارة المدارس (Maham / Apptraction): تطوير الواجهات التفاعلية ومحرك بناء وتصدير مستندات PDF المتقدمة وتغليف الديسكتوب بـ Electron (عقد مؤسسي خاضع لـ NDA).
   4. سكاي سكريبرز (Skyscrapers): بوابة تسويق عقاري احترافية بمعمارية WordPress و PHP متقدمة ونظام تصنيف تلقائي للعملاء.
@@ -47,7 +47,7 @@ function generateSmartFallback(userQuery: string): string {
       query.includes("عنك") ||
       query.includes("هويته")
     ) {
-      return "أحمد رجب هو مهندس منتجات برمجية ومؤسس تقني (Full-Stack Product Engineer & Technical Founder)، وطالب في هندسة الميكاترونكس بكلية الهندسة جامعة المنوفية.\n\nيجمع أحمد بين الدقة الهندسية والتحكم المنطقي للأنظمة المعقدة وبين أحدث معايير تطوير الويب الحديثة (Next.js 15, React 19, TypeScript, PostgreSQL).\n\nأحمد هو المؤسس التقني لمنصة «إقرأ» للذكاء الاصطناعي (Iqraa.live)، ولديه خبرة عملية واسعة في بناء وتوسيع المنتجات الرقمية من الفكرة وحتى الإطلاق والتشغيل السحابي، وهو متاح حالياً للتعاقدات وعروض العمل عن بُعد.";
+      return "أحمد رجب هو مهندس منتجات برمجية متكامل وواجهات أمامية (Full-Stack & Frontend Product Engineer)، وطالب في هندسة الميكاترونكس بكلية الهندسة جامعة المنوفية.\n\nيجمع أحمد بين الدقة الهندسية والتحكم المنطقي للأنظمة المعقدة وبين أحدث معايير تطوير الويب الحديثة (Next.js 15, React 19, TypeScript, PostgreSQL).\n\nأحمد هو المهندس الرئيسي لمنصة «إقرأ» للذكاء الاصطناعي (Iqraa.live)، ولديه خبرة عملية واسعة في بناء وتوسيع المنتجات الرقمية من الفكرة وحتى الإطلاق والتشغيل السحابي، وهو متاح حالياً للعمل عن بُعد (دوام كامل أو جزئي).";
     }
 
     if (query.includes("اقرأ") || query.includes("إقرأ") || query.includes("iqraa")) {
@@ -94,7 +94,7 @@ function generateSmartFallback(userQuery: string): string {
   } else {
     // English
     if (query.includes("who is") || query.includes("about") || query.includes("ahmed")) {
-      return "Ahmed Ragab is a Full-Stack Product Engineer & Technical Founder, studying Mechatronics Engineering at Menoufia University.\n\nHe bridges complex systems engineering with scalable modern web architectures (Next.js 15, React 19, TypeScript, PostgreSQL). He is the Technical Founder of Iqraa.live and is currently available for high-impact remote engineering contracts and roles.";
+      return "Ahmed Ragab is a Full-Stack & Frontend Product Engineer, studying Mechatronics Engineering at Menoufia University.\n\nHe bridges complex systems engineering with scalable modern web architectures (Next.js 15, React 19, TypeScript, PostgreSQL). He engineered Iqraa.live end-to-end and is currently available Full-Time / Part-Time Remote for high-impact engineering roles and contracts.";
     }
 
     if (query.includes("iqraa")) {
@@ -211,7 +211,7 @@ export async function POST(req: Request) {
     console.error("Assistant route handler error:", error);
     return NextResponse.json({
       reply:
-        "أحمد رجب هو مهندس منتجات برمجية ومؤسس تقني (Full-Stack Product Engineer)، يدرس هندسة الميكاترونكس ومؤسس منصة «إقرأ» للذكاء الاصطناعي. متاح حالياً للعمل عن بُعد ويمكنك مراسلته على: ahmedragab.pro@outlook.com.",
+        "أحمد رجب هو مهندس منتجات برمجية متكامل (Full-Stack & Frontend Product Engineer)، يدرس هندسة الميكاترونكس وهو المهندس الرئيسي لمنصة «إقرأ» للذكاء الاصطناعي. متاح حالياً للعمل عن بُعد (دوام كامل / جزئي) ويمكنك مراسلته على: ahmedragab.pro@outlook.com.",
     });
   }
 }

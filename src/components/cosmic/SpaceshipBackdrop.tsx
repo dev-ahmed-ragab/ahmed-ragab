@@ -18,14 +18,14 @@ interface SpaceshipBackdropProps {
 export function SpaceshipBackdrop({
   containerRef,
   className = "",
-  assetSrc = "/assets/projects-spaceship-crew.png",
+  assetSrc = "/assets/projects-spaceship-crew.webp",
 }: SpaceshipBackdropProps) {
-  const [isMobile, setIsMobile] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     const checkViewport = () => {
-      setIsMobile(window.innerWidth < 768);
+      setIsDesktop(window.innerWidth >= 768);
     };
     checkViewport();
     window.addEventListener("resize", checkViewport, { passive: true });
@@ -48,8 +48,13 @@ export function SpaceshipBackdrop({
   const subtleScale = useTransform(
     smoothProgress,
     [0, 0.5, 1],
-    shouldReduceMotion || isMobile ? [1, 1, 1] : [1, 1.03, 1.01]
+    shouldReduceMotion || !isDesktop ? [1, 1, 1] : [1, 1.03, 1.01]
   );
+
+  // Skip rendering/fetching backdrop entirely on mobile (< 768px) to maximize LCP and save bandwidth
+  if (!isDesktop) {
+    return null;
+  }
 
   return (
     <div
@@ -76,7 +81,7 @@ export function SpaceshipBackdrop({
             WebkitMaskImage:
               "linear-gradient(to bottom, transparent 0%, black 8%, black 88%, transparent 100%)",
           }}
-          className="w-full h-full object-contain sm:object-cover object-center opacity-85 sm:opacity-95 filter drop-shadow-[0_20px_50px_rgba(6,182,212,0.18)]"
+          className="w-full h-full object-cover object-center opacity-95 filter drop-shadow-[0_20px_50px_rgba(6,182,212,0.18)]"
         />
       </motion.div>
     </div>

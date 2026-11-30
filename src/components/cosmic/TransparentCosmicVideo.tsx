@@ -4,16 +4,18 @@ import { useEffect, useRef, useState } from "react";
 
 interface TransparentCosmicVideoProps {
   src: string;
+  posterSrc?: string;
   className?: string;
 }
 
 export function TransparentCosmicVideo({
   src,
+  posterSrc = "/assets/astronaut-hero-poster.webp",
   className = "",
 }: TransparentCosmicVideoProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [hasStarted, setHasStarted] = useState(false);
+  const [hasFirstFrame, setHasFirstFrame] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -22,6 +24,7 @@ export function TransparentCosmicVideo({
 
     let animId: number;
     let isCancelled = false;
+    let renderedFrame = false;
 
     // Set initial canvas resolution to match video aspect ratio (856x1072)
     canvas.width = 856;
@@ -32,7 +35,6 @@ export function TransparentCosmicVideo({
         canvas.width = video.videoWidth;
         canvas.height = video.videoHeight;
       }
-      setHasStarted(true);
     };
 
     if (video.readyState >= 1) {
@@ -133,8 +135,6 @@ export function TransparentCosmicVideo({
       if (isCancelled) return;
 
       if (video.readyState >= 2) {
-        if (!hasStarted) setHasStarted(true);
-
         if (useWebGL && gl && texture && program) {
           gl.viewport(0, 0, canvas.width, canvas.height);
           gl.bindTexture(gl.TEXTURE_2D, texture);
@@ -163,6 +163,11 @@ export function TransparentCosmicVideo({
             }
           }
           ctx2d.putImageData(imgData, 0, 0);
+        }
+
+        if (!renderedFrame) {
+          renderedFrame = true;
+          setHasFirstFrame(true);
         }
       }
 
@@ -205,10 +210,28 @@ export function TransparentCosmicVideo({
         className="absolute inset-0 w-full h-full opacity-0 pointer-events-none -z-50"
       />
 
+      {/* Instant Transparent WebP Poster before video frame 1 renders */}
+      {posterSrc && (
+        /* eslint-disable-next-line @next/next/no-img-element */
+        <img
+          src={posterSrc}
+          alt="Ahmed Ragab — Full-Stack & Frontend Product Engineer"
+          width={428}
+          height={536}
+          fetchPriority="high"
+          decoding="async"
+          className={`absolute inset-0 w-full h-full object-contain pointer-events-none select-none transition-opacity duration-300 ${
+            hasFirstFrame ? "opacity-0" : "opacity-100"
+          }`}
+        />
+      )}
+
       {/* Real-time hardware-transparent Canvas */}
       <canvas
         ref={canvasRef}
-        className="w-full h-full object-contain pointer-events-none select-none"
+        className={`w-full h-full object-contain pointer-events-none select-none transition-opacity duration-300 ${
+          hasFirstFrame ? "opacity-100" : "opacity-0"
+        }`}
         style={{
           background: "transparent",
         }}

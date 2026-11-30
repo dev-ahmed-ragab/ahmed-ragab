@@ -128,8 +128,19 @@ export function CosmicAssistantModal() {
   const locale = useLocale() as "en" | "ar";
   const isAr = locale === "ar";
   const [isOpen, setIsOpen] = useState(false);
+  const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    setIsMobileDrawerOpen(document.body.dataset.mobileDrawerOpen === "true");
+    const handleDrawerToggle = (e: Event) => {
+      const customEvent = e as CustomEvent<{ open?: boolean }>;
+      setIsMobileDrawerOpen(Boolean(customEvent.detail?.open));
+    };
+    window.addEventListener("mobile-drawer-toggle", handleDrawerToggle);
+    return () => window.removeEventListener("mobile-drawer-toggle", handleDrawerToggle);
+  }, []);
 
   const initialGreeting = isAr
     ? "أهلاً بك! أنا «رائد»، المساعد الذكي للمهندس أحمد رجب.\n\nيسعدني إجابتك عن أي تفاصيل تخص خلفيته الهندسية، معمارية منصة «إقرأ»، مشاريعه التقنية، أو جاهزيته للعمل عن بُعد. تفضل بسؤالك!"
@@ -218,8 +229,8 @@ export function CosmicAssistantModal() {
           id: (Date.now() + 1).toString(),
           role: "assistant",
           content: isAr
-            ? "أحمد رجب هو مهندس منتجات برمجية ومؤسس تقني (Full-Stack Product Engineer)، يدرس هندسة الميكاترونكس ومؤسس منصة «إقرأ» للذكاء الاصطناعي. متاح حالياً للعمل والتعاقدات عن بُعد، ويمكنك التواصل معه مباشرة عبر: ahmedragab.pro@outlook.com."
-            : "Ahmed Ragab is a Full-Stack Product Engineer and founder of Iqraa.live. He is available for remote roles at ahmedragab.pro@outlook.com.",
+            ? "أحمد رجب هو مهندس منتجات برمجية متكامل (Full-Stack & Frontend Product Engineer)، يدرس هندسة الميكاترونكس وهو المهندس الرئيسي لمنصة «إقرأ» للذكاء الاصطناعي. متاح حالياً للعمل عن بُعد (دوام كامل / جزئي)، ويمكنك التواصل معه مباشرة عبر: ahmedragab.pro@outlook.com."
+            : "Ahmed Ragab is a Full-Stack & Frontend Product Engineer who built Iqraa.live end-to-end. He is available Full-Time / Part-Time Remote at ahmedragab.pro@outlook.com.",
           isStreaming: false,
         },
       ]);
@@ -264,29 +275,27 @@ export function CosmicAssistantModal() {
 
   return (
     <>
-      {/* Floating Trigger Button (Bottom Right/Left) */}
-      <div className="fixed bottom-3.5 end-3.5 sm:bottom-5 sm:end-5 z-40">
-        <motion.button
-          onClick={() => setIsOpen(true)}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          className="relative flex items-center gap-2 sm:gap-2.5 px-3.5 py-2 sm:px-4 sm:py-3 rounded-full bg-space-950/90 hover:bg-space-900 border border-cyan-500/40 hover:border-cyan-400 shadow-[0_0_25px_rgba(6,182,212,0.25)] backdrop-blur-2xl text-white transition-all cursor-pointer group"
-          aria-label="Open AI Assistant"
-        >
-          <div className="flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-cyan-500/20 text-cyan-400">
-            <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-          </div>
+      {/* Floating Trigger Button (Compact single-line pill on desktop, 44px orb on mobile; hidden when mobile drawer or modal is open) */}
+      {!isMobileDrawerOpen && !isOpen && (
+        <div className="fixed bottom-3 end-3 sm:bottom-4 sm:end-4 z-40">
+          <motion.button
+            onClick={() => setIsOpen(true)}
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.95 }}
+            className="relative flex items-center justify-center gap-2 w-11 h-11 sm:w-auto sm:h-10 sm:px-3.5 rounded-full bg-space-950/90 hover:bg-space-900 border border-cyan-500/40 hover:border-cyan-400 shadow-[0_0_16px_rgba(6,182,212,0.25)] backdrop-blur-2xl text-white transition-all cursor-pointer group"
+            aria-label={isAr ? "تحدث مع «رائد»" : "Chat with Raed"}
+            title={isAr ? "تحدث مع «رائد»" : "Chat with Raed"}
+          >
+            <div className="flex items-center justify-center w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-400 shrink-0">
+              <Sparkles className="w-3.5 h-3.5" />
+            </div>
 
-          <div className="flex flex-col text-start pe-1">
-            <span className="text-[11px] sm:text-xs font-bold leading-tight text-white group-hover:text-cyan-300 transition-colors">
-              {isAr ? "تحدث مع «رائد»" : "Chat with Raed"}
+            <span className="hidden sm:inline text-xs font-semibold leading-none text-white group-hover:text-cyan-300 transition-colors whitespace-nowrap">
+              {isAr ? "اسأل رائد" : "Chat with Raed"}
             </span>
-            <span className="text-[9px] sm:text-[10px] text-slate-400 leading-tight hidden sm:block">
-              {isAr ? "المساعد الذكي" : "AI Assistant"}
-            </span>
-          </div>
-        </motion.button>
-      </div>
+          </motion.button>
+        </div>
+      )}
 
       {/* Clean, Simple, Airy Chat Modal */}
       <AnimatePresence>

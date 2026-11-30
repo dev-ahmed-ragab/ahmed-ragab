@@ -122,7 +122,7 @@ export const projectDossiers: Record<string, ProjectDossier> = {
       ar: "منظومة سحابية متعددة المستأجرين لقياس جاهزية المهارات وتحليل الأداء بالذكاء الاصطناعي",
     },
     category: "Enterprise SaaS",
-    year: "2025 – Present",
+    year: "Jan 2026 – Present",
     status: { en: "Live in Production (1,000+ Active Students)", ar: "متاحة في الإنتاج (أكثر من 1,000 طالب نشط)" },
     heroImage: "/assets/projects/iqraa-hero-v2.jpg",
     links: {
@@ -156,8 +156,8 @@ export const projectDossiers: Record<string, ProjectDossier> = {
     ],
     ownership: {
       roleTitle: {
-        en: "Technical Founder & Lead Systems Architect",
-        ar: "المؤسس التقني وكبير مهندسي المنظومة",
+        en: "Full-Stack Product Engineer",
+        ar: "مهندس منتجات برمجية متكامل",
       },
       summary: {
         en: "Led product strategy, architectural design, cloud infrastructure, and full-stack implementation from day zero. Authored the proprietary IPI scoring algorithm and automated AI agent pipelines.",

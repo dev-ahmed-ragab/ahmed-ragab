@@ -84,6 +84,7 @@ export function ProjectsSection() {
           <AnimatePresence>
             {visibleProjects.map((project, idx) => {
               const projectImg = project.image || `/assets/projects/${project.id}.svg`;
+              const isRoyalMed = project.id === "royalmed";
 
               return (
                 <motion.div
@@ -101,37 +102,52 @@ export function ProjectsSection() {
                   {/* Card Content Top Container */}
                   <Link
                     href={`/projects/${project.slug}`}
+                    onClick={() =>
+                      trackProjectClick(
+                        project.title.en,
+                        "case_study",
+                        `/projects/${project.slug}`
+                      )
+                    }
                     className="flex flex-col flex-grow group/link cursor-pointer"
                   >
                     {/* Visual Window Mockup Preview */}
-                    <div className="relative w-full aspect-[16/10] bg-space-900/90 overflow-hidden border-b border-white/10">
+                    <div
+                      className={`relative w-full aspect-[16/10] overflow-hidden border-b border-white/10 ${
+                        isRoyalMed ? "bg-[#11192a]" : "bg-space-900/90"
+                      }`}
+                    >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={projectImg}
                         alt={project.title.en}
                         loading="lazy"
                         decoding="async"
-                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                        className={`w-full h-full transition-transform duration-500 group-hover:scale-[1.03] ${
+                          isRoyalMed
+                            ? "object-contain object-center"
+                            : "object-cover object-top"
+                        }`}
                       />
 
                       {/* Vignette overlay */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-space-950/80 via-transparent to-transparent pointer-events-none" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-space-950/75 via-transparent to-transparent pointer-events-none" />
+                    </div>
 
-                      {/* Floating Badges: Ahmed's Role & Year */}
-                      <div className="absolute top-3 start-3 end-3 flex items-center justify-between gap-2 pointer-events-none">
-                        <span className="text-[11px] font-mono font-bold text-cyan-300 bg-space-950/90 border border-cyan-500/35 px-2.5 py-0.5 rounded-full shadow-md backdrop-blur-md flex items-center gap-1.5 max-w-[235px] sm:max-w-[210px] truncate">
+                    {/* Text Details Area: Non-truncated Role Badge, Year, Title & Subtitle */}
+                    <div className="p-4 sm:p-5 space-y-2.5 flex flex-col flex-grow">
+                      {/* Role & Year Metadata Row (Never truncated on mobile) */}
+                      <div className="flex flex-wrap items-center justify-between gap-1.5">
+                        <span className="text-[11px] font-mono font-bold text-cyan-300 bg-cyan-950/60 border border-cyan-500/35 px-2.5 py-0.5 rounded-full flex items-center gap-1.5 leading-snug">
                           <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0" />
-                          <span className="truncate">{project.role[locale]}</span>
+                          <span>{project.role[locale]}</span>
                         </span>
 
-                        <span className="text-[11px] font-mono text-slate-300 bg-space-950/80 border border-white/15 px-2.5 py-0.5 rounded-full backdrop-blur-md shrink-0">
+                        <span className="text-[11px] font-mono text-slate-300 bg-white/5 border border-white/10 px-2.5 py-0.5 rounded-full shrink-0">
                           {project.featuredYear}
                         </span>
                       </div>
-                    </div>
 
-                    {/* Text Details Area: Clean English Title & Descriptive Subtitle */}
-                    <div className="p-5 sm:p-5 space-y-2 flex flex-col flex-grow">
                       <div className="space-y-1">
                         <div className="flex items-center justify-between gap-2">
                           <h3 className="text-lg sm:text-xl font-bold text-white group-hover/link:text-cyan-300 transition-colors tracking-tight line-clamp-1">
@@ -150,17 +166,24 @@ export function ProjectsSection() {
                   </Link>
 
                   {/* Card Action Footer */}
-                  <div className="p-5 pt-0 sm:p-5 sm:pt-0 mt-auto flex items-center justify-between gap-2.5 pb-5">
+                  <div className="p-4 pt-0 sm:p-5 sm:pt-0 mt-auto flex items-center justify-between gap-2 pb-4 sm:pb-5">
                     {/* Primary Button: Navigate to Dedicated Project Dossier */}
                     <Link
                       href={`/projects/${project.slug}`}
-                      className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold px-4 min-h-[44px] flex-1 rounded-xl bg-gradient-to-r from-cyan-500/15 via-blue-500/15 to-purple-500/15 border border-cyan-500/35 text-cyan-200 hover:text-white hover:border-cyan-400 hover:bg-cyan-500/25 transition-all shadow-md shadow-cyan-950/20 cursor-pointer"
+                      onClick={() =>
+                        trackProjectClick(
+                          project.title.en,
+                          "case_study",
+                          `/projects/${project.slug}`
+                        )
+                      }
+                      className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold px-3.5 min-h-[44px] flex-1 rounded-xl bg-gradient-to-r from-cyan-500/15 via-blue-500/15 to-purple-500/15 border border-cyan-500/35 text-cyan-200 hover:text-white hover:border-cyan-400 hover:bg-cyan-500/25 transition-all shadow-md shadow-cyan-950/20 cursor-pointer whitespace-nowrap"
                     >
-                      <Sparkles className="w-3.5 h-3.5 text-cyan-300" />
-                      <span>{isAr ? "الحالة" : "Case Study"}</span>
+                      <Sparkles className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
+                      <span>{isAr ? "التفاصيل" : "Case Study"}</span>
                     </Link>
 
-                    {/* Secondary Action Icons */}
+                    {/* Secondary Action Buttons with Clear Labels */}
                     <div className="flex items-center gap-2 shrink-0">
                       {project.links.demo && (
                         <a
@@ -174,10 +197,11 @@ export function ProjectsSection() {
                               project.links.demo
                             )
                           }
-                          title={isAr ? "زيارة الموقع" : "Live Demo"}
-                          className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors"
+                          title={isAr ? "معاينة حية" : "Live Demo"}
+                          className="min-h-[44px] px-3 inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 hover:bg-cyan-500/15 hover:border-cyan-400/40 text-xs font-semibold text-slate-200 hover:text-white transition-colors whitespace-nowrap"
                         >
-                          <ExternalLink className="w-4 h-4" />
+                          <ExternalLink className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
+                          <span>{isAr ? "معاينة" : "Live"}</span>
                         </a>
                       )}
 
@@ -194,9 +218,10 @@ export function ProjectsSection() {
                             )
                           }
                           title={isAr ? "المستودع البرمجي" : "GitHub Repo"}
-                          className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors"
+                          className="min-h-[44px] px-3 inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 hover:border-white/30 text-xs font-semibold text-slate-200 hover:text-white transition-colors whitespace-nowrap"
                         >
-                          <GitHubIcon className="w-4 h-4" />
+                          <GitHubIcon className="w-3.5 h-3.5 shrink-0" />
+                          <span>{isAr ? "الكود" : "Code"}</span>
                         </a>
                       )}
                     </div>

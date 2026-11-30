@@ -5,15 +5,16 @@
     "skills": "Skills",
     "contact": "Contact",
     "resume": "Resume",
-    "status": "Open to Remote Roles"
+    "status": "Available Full-Time / Part-Time Remote"
   },
   "hero": {
-    "badge": "Open to Remote Roles & Contracts",
-    "tagline": "Full-Stack Engineer & Technical Founder",
+    "badge": "Available Full-Time / Part-Time Remote",
+    "tagline": "Full-Stack & Frontend Product Engineer",
     "headline": "I build products that scale.",
-    "subheadline": "Founder of Iqraa — an AI EdTech SaaS with 1,000+ active students. I specialize in Next.js, TypeScript, and distributed systems.",
+    "subheadline": "Lead Product Engineer behind Iqraa — an AI EdTech SaaS with 1,000+ active students. I specialize in Next.js, TypeScript, and distributed systems.",
     "ctaProjects": "See My Work",
-    "ctaResume": "Download Resume",
+    "ctaResume": "Download CV",
+    "ctaContact": "Contact Me",
     "quickStats": {
       "experience": "3+ Years",
       "specialty": "Next.js & TypeScript",

@@ -6,6 +6,7 @@ import { Link } from "@/i18n/routing";
 import type { ProjectDossier } from "@/data/project-dossiers";
 import { DetailSubNav } from "@/components/layout/DetailSubNav";
 import { GitHubIcon } from "@/components/ui/BrandIcons";
+import { trackContactIntent } from "@/lib/analytics";
 import {
   ArrowLeft,
   ArrowRight,
@@ -72,6 +73,7 @@ export function ProjectDossierView({
           1. STICKY DUAL-SYNCHRONIZED TOP SUB-HEADER
          =================================================================== */}
       <DetailSubNav
+        trackingName={project.title.en}
         backHref="/#projects"
         backLabel={{ en: "Back to Projects", ar: "العودة للمشاريع" }}
         liveDemoUrl={project.links.demo}
@@ -810,6 +812,7 @@ export function ProjectDossierView({
           <div className="flex flex-wrap items-center justify-center gap-3">
             <a
               href="mailto:ahmedragab.pro@outlook.com"
+              onClick={() => trackContactIntent("email", { source: "project_dossier", project: project.title.en })}
               className="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold text-sm shadow-lg shadow-cyan-500/25 hover:brightness-110 transition-all"
             >
               ahmedragab.pro@outlook.com

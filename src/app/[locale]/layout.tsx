@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
+import { Inter, Cairo, JetBrains_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
@@ -10,6 +11,27 @@ import { CosmicCanvas } from "@/components/canvas/CosmicCanvas";
 import { AnalyticsProvider } from "@/components/analytics/AnalyticsProvider";
 import { PostHogProvider } from "@/components/providers/PostHogProvider";
 import { JsonLd } from "@/components/seo/JsonLd";
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const cairo = Cairo({
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-cairo",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 const Footer = dynamic(() =>
   import("@/components/layout/Footer").then((m) => m.Footer)
@@ -135,7 +157,7 @@ export default async function RootLayout({
     <html
       lang={locale}
       dir={isArabic ? "rtl" : "ltr"}
-      className="scroll-smooth"
+      className={`scroll-smooth ${inter.variable} ${cairo.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-screen bg-space-950 text-slate-100 antialiased relative selection:bg-nebula-violet/30 selection:text-white">

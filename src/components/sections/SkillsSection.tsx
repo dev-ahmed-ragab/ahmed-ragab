@@ -8,10 +8,9 @@ import {
   Layout,
   Database,
   Server,
-  Play,
-  Pause,
   FolderGit2,
   CheckCircle2,
+  X,
 } from "lucide-react";
 import { GalaxySkillCloud, type NodeScreenPos } from "@/components/cosmic/GalaxySkillCloud";
 import { SKILL_ITEMS, type SkillItem, type SkillCategory } from "@/data/skills";
@@ -24,7 +23,6 @@ export function SkillsSection() {
   const [activeCategory, setActiveCategory] = useState<SkillCategory | "all">("all");
   const [hoveredSkill, setHoveredSkill] = useState<SkillItem | null>(null);
   const [nodePos, setNodePos] = useState<NodeScreenPos | null>(null);
-  const [autoSpin, setAutoSpin] = useState<boolean>(true);
 
   const handleSelectSkill = useCallback((skill: SkillItem | null, pos?: NodeScreenPos | null) => {
     setHoveredSkill(skill);
@@ -44,12 +42,10 @@ export function SkillsSection() {
     if (!nodePos) return { left: 0, top: 0 };
     const { x, y, containerWidth, containerHeight } = nodePos;
 
-    // Generous, comfortable playing-card dimensions (w-[336px])
     const cardWidth = 336;
     const cardHeight = 310;
 
     const isRightHalf = x > containerWidth * 0.5;
-    // Offset card 36px to the side of the node so it never overlaps the node icon!
     let leftPos = isRightHalf ? x - cardWidth - 36 : x + 36;
     leftPos = Math.max(16, Math.min(containerWidth - cardWidth - 16, leftPos));
 
@@ -65,11 +61,11 @@ export function SkillsSection() {
   return (
     <section
       id="skills"
-      className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 w-full overflow-hidden"
+      className="relative py-16 sm:py-28 px-4 sm:px-6 lg:px-8 w-full overflow-hidden"
     >
       <div className="max-w-6xl mx-auto relative z-10 w-full flex flex-col items-center">
-        {/* Clean Centered Header (Borderless & expansive) */}
-        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10 space-y-3">
+        {/* Clean Centered Header */}
+        <div className="text-center max-w-3xl mx-auto mb-7 sm:mb-10 space-y-3">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
             {t("title")}
           </h2>
@@ -80,7 +76,7 @@ export function SkillsSection() {
         </div>
 
         {/* Sleek Floating Filter Navigation Dock */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-4 z-20 w-full">
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-5 sm:mb-4 z-20 w-full">
           <div className="inline-flex flex-wrap items-center justify-center gap-1.5 p-1.5 sm:p-1 rounded-2xl sm:rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-xl shadow-lg max-w-full">
             {categoryTabs.map((tab) => {
               const Icon = tab.icon;
@@ -89,8 +85,11 @@ export function SkillsSection() {
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => setActiveCategory(tab.id)}
-                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-300 ${
+                  onClick={() => {
+                    setActiveCategory(tab.id);
+                    setHoveredSkill(null);
+                  }}
+                  className={`min-h-[38px] sm:min-h-0 flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-300 ${
                     isActive
                       ? "bg-white/15 text-white shadow-[0_0_15px_rgba(255,255,255,0.2)] border border-white/20"
                       : "text-slate-400 hover:text-slate-200 hover:bg-white/[0.05]"
@@ -101,44 +100,93 @@ export function SkillsSection() {
                 </button>
               );
             })}
-
-            {/* Subtle Divider */}
-            <div className="w-[1px] h-4 bg-white/10 mx-1 hidden sm:block" />
-
-            {/* Subtle Pause/Play Rotation Control */}
-            <button
-              type="button"
-              onClick={() => setAutoSpin(!autoSpin)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono transition-all duration-300 ${
-                autoSpin
-                  ? "text-slate-400 hover:text-white hover:bg-white/[0.05]"
-                  : "bg-amber-500/20 text-amber-200 border border-amber-400/40 shadow-[0_0_12px_rgba(245,158,11,0.25)]"
-              }`}
-              title={autoSpin ? t("pauseOrbit") : t("resumeOrbit")}
-            >
-              {autoSpin ? <Pause className="w-3.5 h-3.5 text-cyan-400" /> : <Play className="w-3.5 h-3.5 text-amber-400" />}
-              <span className="hidden md:inline">{autoSpin ? t("pauseOrbit") : t("resumeOrbit")}</span>
-            </button>
           </div>
         </div>
 
         {/* ========================================================= */}
-        {/* FREE-FLOATING 3D GALAXY SKILL CLOUD (Canvas 2D)           */}
-        {/* Completely borderless, freezes solid on node hover       */}
+        {/* ALL SCREENS: FREE-FLOATING 3D GALAXY CLOUD                */}
         {/* ========================================================= */}
         <div className="relative w-full max-w-5xl mx-auto flex flex-col items-center justify-center">
           <GalaxySkillCloud
             skills={SKILL_ITEMS}
             activeCategory={activeCategory}
+            highlightedSkillId={hoveredSkill?.id ?? null}
             onSelectSkill={handleSelectSkill}
             showMesh={true}
-            autoSpin={autoSpin}
+            autoSpin={true}
           />
 
-          {/* ======================================================= */}
-          {/* CONTEXTUAL PLAYING CARD (كارت الكوتشينا الفاخر مكان الوقوف) */}
-          {/* Appears precisely near the hovered skill node           */}
-          {/* ======================================================= */}
+          {/* Mobile Anchored Skill Detail Card on Tap (<640px) */}
+          <AnimatePresence mode="wait">
+            {hoveredSkill && (
+              <motion.div
+                key={`mobile-${hoveredSkill.id}`}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 6 }}
+                transition={{ duration: 0.16 }}
+                className="sm:hidden mt-2 p-4 rounded-2xl bg-[#030712]/95 border backdrop-blur-2xl shadow-2xl w-full text-start space-y-2.5"
+                style={{
+                  borderColor: `${hoveredSkill.color}55`,
+                  boxShadow: `0 12px 30px rgba(0,0,0,0.85), 0 0 22px ${hoveredSkill.color}20`,
+                }}
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div
+                      className="w-10 h-10 rounded-xl flex items-center justify-center p-2 shrink-0 border"
+                      style={{
+                        borderColor: hoveredSkill.color,
+                        backgroundColor: "rgba(10, 15, 30, 0.85)",
+                      }}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={hoveredSkill.iconSrc}
+                        alt={hoveredSkill.name}
+                        className="w-6 h-6 object-contain"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <h4 className="text-sm font-extrabold text-white truncate">
+                        {hoveredSkill.name}
+                      </h4>
+                      <span className="text-[11px] font-mono text-cyan-300 block truncate">
+                        {hoveredSkill.level[locale]}
+                      </span>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setHoveredSkill(null)}
+                    aria-label={isAr ? "إغلاق" : "Close details"}
+                    className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-300"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  {hoveredSkill.description[locale]}
+                </p>
+
+                <div className="flex flex-wrap gap-1.5 pt-1 border-t border-white/10">
+                  {hoveredSkill.projects[locale].map((proj) => (
+                    <span
+                      key={proj}
+                      className="text-[11px] px-2 py-0.5 rounded-md bg-white/[0.06] border border-white/10 text-slate-200 flex items-center gap-1"
+                    >
+                      <CheckCircle2 className="w-3 h-3 text-emerald-400 shrink-0" />
+                      <span>{proj}</span>
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Contextual Playing Card on Hover */}
           <AnimatePresence>
             {hoveredSkill && nodePos && (
               <motion.div
@@ -200,7 +248,7 @@ export function SkillsSection() {
                   </div>
                 </div>
 
-                {/* Projects Used In (المشاريع التي اشتغلت عليها بها) */}
+                {/* Projects Used In */}
                 <div className="pt-2.5 border-t border-white/10 space-y-2 mb-3">
                   <div className="flex items-center gap-1.5 text-xs font-mono font-semibold text-slate-300">
                     <FolderGit2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
@@ -225,7 +273,6 @@ export function SkillsSection() {
                   {hoveredSkill.description[locale]}
                 </p>
 
-                {/* Subtle corner hologram rank */}
                 <div
                   className="absolute -top-1 -end-1 w-3 h-3 rounded-full blur-[2px]"
                   style={{ backgroundColor: hoveredSkill.color }}
@@ -234,66 +281,13 @@ export function SkillsSection() {
             )}
           </AnimatePresence>
 
-          {/* Mobile Bottom Dock Card (< 640px) */}
-          <div className="min-h-[75px] mt-2 sm:hidden flex items-center justify-center w-full z-20 px-2">
-            <AnimatePresence mode="wait">
-              {hoveredSkill ? (
-                <motion.div
-                  key={hoveredSkill.id}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.15 }}
-                  className="flex flex-col gap-2 p-3.5 rounded-2xl bg-space-950/95 border border-white/20 backdrop-blur-2xl shadow-2xl w-full max-w-sm text-start"
-                  style={{
-                    borderColor: `${hoveredSkill.color}50`,
-                    boxShadow: `0 12px 30px rgba(0,0,0,0.9), 0 0 25px ${hoveredSkill.color}25`,
-                  }}
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2.5">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={hoveredSkill.iconSrc}
-                        alt={hoveredSkill.name}
-                        className="w-5 h-5 object-contain"
-                      />
-                      <span className="font-bold text-white text-xs">
-                        {hoveredSkill.name}
-                      </span>
-                    </div>
-                    <span className="text-[10px] font-mono text-amber-300 font-bold">
-                      {hoveredSkill.score}
-                    </span>
-                  </div>
-
-                  <div className="flex flex-wrap gap-1">
-                    {hoveredSkill.projects[locale].map((proj) => (
-                      <span
-                        key={proj}
-                        className="text-[10px] px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-200"
-                      >
-                        {proj}
-                      </span>
-                    ))}
-                  </div>
-
-                  <p className="text-[11px] text-slate-300 leading-snug line-clamp-2">
-                    {hoveredSkill.description[locale]}
-                  </p>
-                </motion.div>
-              ) : (
-                <div className="px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/5 backdrop-blur-md text-[11px] font-mono text-slate-400 text-center">
-                  <span>{t("interactiveHint")}</span>
-                </div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {/* Idle Hint for Desktop */}
-          <div className="hidden sm:flex min-h-[36px] mt-1 items-center justify-center w-full z-20">
-            <span className="text-[11px] font-mono text-slate-500 text-center">
+          {/* Idle Hint (Desktop hover vs Mobile tap) */}
+          <div className="flex min-h-[32px] mt-1 items-center justify-center w-full z-20">
+            <span className="hidden sm:inline text-[11px] font-mono text-slate-500 text-center">
               {t("interactiveHint")}
+            </span>
+            <span className="sm:hidden text-[11px] font-mono text-slate-400 text-center">
+              {isAr ? "اسحب لتدوير المجرة • اضغط على أي مهارة للتفاصيل" : "Drag to spin • Tap any skill for details"}
             </span>
           </div>
         </div>

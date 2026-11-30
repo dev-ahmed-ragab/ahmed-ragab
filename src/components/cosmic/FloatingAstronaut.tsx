@@ -6,12 +6,14 @@ import { TransparentCosmicVideo } from "./TransparentCosmicVideo";
 
 interface FloatingAstronautProps {
   className?: string;
+  sizeClassName?: string;
   size?: number; // optional custom size (width in px)
   priority?: boolean;
 }
 
 export function FloatingAstronaut({
   className = "",
+  sizeClassName,
   size = 460,
 }: FloatingAstronautProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -129,11 +131,14 @@ export function FloatingAstronaut({
             Layer 3: Non-draggable, Purely Floating Container
           */}
           <div
-            className="relative pointer-events-none flex flex-col items-center max-w-full"
-            style={{
-              width: size,
-              maxWidth: "88vw",
-            }}
+            className={`relative pointer-events-none flex flex-col items-center max-w-full ${
+              sizeClassName || ""
+            }`}
+            style={
+              sizeClassName
+                ? { maxWidth: "88vw" }
+                : { width: size, maxWidth: "88vw" }
+            }
           >
             {/* 100% Transparent Hardware-Accelerated Cosmic Video */}
             <div className="w-full aspect-[856/1072] transition-all duration-300 pointer-events-none relative flex items-center justify-center">

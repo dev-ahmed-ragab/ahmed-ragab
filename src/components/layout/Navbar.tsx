@@ -20,6 +20,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { trackContactIntent, trackDownloadCV } from "@/lib/analytics";
 
 export function Navbar() {
   const t = useTranslations("nav");
@@ -49,15 +50,21 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Lock body scroll when mobile sheet is open
+  // Lock body scroll and notify floating widgets when mobile sheet is open
   useEffect(() => {
     if (mobileMenuOpen) {
       document.body.style.overflow = "hidden";
+      document.body.dataset.mobileDrawerOpen = "true";
     } else {
       document.body.style.overflow = "";
+      document.body.dataset.mobileDrawerOpen = "false";
     }
+    window.dispatchEvent(
+      new CustomEvent("mobile-drawer-toggle", { detail: { open: mobileMenuOpen } })
+    );
     return () => {
       document.body.style.overflow = "";
+      document.body.dataset.mobileDrawerOpen = "false";
     };
   }, [mobileMenuOpen]);
 
@@ -301,78 +308,36 @@ export function Navbar() {
               </div>
 
               {/* Drawer Content */}
-              <div className="flex-1 px-5 py-6 space-y-5 overflow-y-auto">
-                {/* Direct Action Quick Switchers (CV, Language, Theme) */}
-                <div className="space-y-3">
-                  {/* Primary CV Download CTA Button */}
-                  <Button
-                    asChild
-                    variant="cosmicPrimary"
-                    size="lg"
-                    className="w-full min-h-[48px] px-4 py-3 rounded-xl font-bold text-xs text-white justify-between shadow-lg"
+              <div className="flex-1 px-5 py-5 space-y-5 overflow-y-auto">
+                {/* Primary CV Download CTA Button */}
+                <Button
+                  asChild
+                  variant="cosmicPrimary"
+                  size="lg"
+                  className="w-full min-h-[46px] px-4 py-2.5 rounded-xl font-bold text-xs text-white justify-between shadow-lg"
+                >
+                  <a
+                    href={siteConfig.links.cv}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackDownloadCV(locale, "navbar_drawer")}
                   >
-                    <a
-                      href={siteConfig.links.cv}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <div className="flex items-center gap-2.5">
-                        <div className="w-7 h-7 rounded-lg bg-white/15 flex items-center justify-center">
-                          <Download className="w-3.5 h-3.5" />
-                        </div>
-                        <span className="font-semibold text-sm">
-                          {t("resume")}
-                        </span>
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-7 h-7 rounded-lg bg-white/15 flex items-center justify-center">
+                        <Download className="w-3.5 h-3.5" />
                       </div>
-                      <span className="text-[10px] font-mono uppercase bg-white/20 px-2 py-0.5 rounded text-white tracking-wider font-bold">
-                        PDF
-                      </span>
-                    </a>
-                  </Button>
-
-                  {/* Language Switcher Bar */}
-                  <button
-                    onClick={toggleLocale}
-                    className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-white/10 bg-space-900/60 hover:bg-white/5 hover:border-nebula-cyan/40 flex items-center justify-between text-xs text-slate-200 active:scale-[0.98] transition-all"
-                  >
-                    <div className="flex items-center gap-2">
-                      <Globe className="w-4 h-4 text-nebula-cyan" />
-                      <span className="font-medium text-slate-300">
-                        {isArabic ? "لغة الموقع" : "Language"}
+                      <span className="font-semibold text-sm">
+                        {t("resume")}
                       </span>
                     </div>
-                    <div className="flex items-center gap-1 font-mono text-[11px] font-bold">
-                      <span
-                        className={`px-2 py-0.5 rounded ${
-                          locale === "ar"
-                            ? "bg-nebula-cyan text-space-950 font-bold"
-                            : "text-slate-400"
-                        }`}
-                      >
-                        العربية
-                      </span>
-                      <span className="text-slate-600">/</span>
-                      <span
-                        className={`px-2 py-0.5 rounded ${
-                          locale === "en"
-                            ? "bg-nebula-cyan text-space-950 font-bold"
-                            : "text-slate-400"
-                        }`}
-                      >
-                        English
-                      </span>
-                    </div>
-                  </button>
+                    <span className="text-[10px] font-mono uppercase bg-white/20 px-2 py-0.5 rounded text-white tracking-wider font-bold">
+                      PDF
+                    </span>
+                  </a>
+                </Button>
 
-                  {/* Theme Switcher in Mobile Drawer */}
-                  <ThemeToggle variant="mobile" />
-                </div>
-
-                {/* Section Navigation Links (Each >= 48px Touch Target) */}
-                <div className="space-y-1 pt-1">
-                  <div className="px-1 pb-2 text-[10px] font-mono font-bold text-slate-400 uppercase tracking-widest">
-                    {isArabic ? "محطات الاستكشاف" : "Orbital Navigation"}
-                  </div>
+                {/* Clean Section Navigation Links */}
+                <div className="space-y-1">
                   {navLinks.map((link) => {
                     const Icon = link.icon;
                     return (
@@ -383,20 +348,15 @@ export function Navbar() {
                           e.preventDefault();
                           handleNavClick(link.href);
                         }}
-                        className="w-full min-h-[48px] px-3.5 py-3 rounded-xl flex items-center justify-between text-slate-200 hover:text-white hover:bg-white/5 border border-transparent hover:border-white/10 active:bg-white/10 transition-all group"
+                        className="w-full min-h-[46px] px-3 py-2.5 rounded-xl flex items-center justify-between text-slate-200 hover:text-white hover:bg-white/5 border border-transparent hover:border-white/10 active:bg-white/10 transition-all group"
                       >
                         <div className="flex items-center gap-3">
                           <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-nebula-cyan group-hover:scale-105 group-hover:border-nebula-cyan/30 transition-all">
                             <Icon className="w-4 h-4" />
                           </div>
-                          <div className="text-start">
-                            <div className="text-sm font-semibold group-hover:text-nebula-cyan transition-colors">
-                              {link.label}
-                            </div>
-                            <div className="text-[10px] text-slate-400 font-mono">
-                              {link.description}
-                            </div>
-                          </div>
+                          <span className="text-sm font-semibold group-hover:text-nebula-cyan transition-colors">
+                            {link.label}
+                          </span>
                         </div>
                         <ChevronRight className="w-4 h-4 text-slate-500 group-hover:text-nebula-cyan group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1 transition-all shrink-0" />
                       </a>
@@ -406,18 +366,8 @@ export function Navbar() {
               </div>
 
               {/* Drawer Footer with Direct Social Channels */}
-              <div className="p-5 border-t border-white/10 bg-space-900/40 space-y-3">
-                {/* Status Beacon */}
-                <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-nebula-emerald/10 border border-nebula-emerald/20 text-[11px] font-mono text-emerald-300">
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-nebula-emerald opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-nebula-emerald"></span>
-                  </span>
-                  <span>{t("status")}</span>
-                </div>
-
-                {/* Subspace Social Links (Standard Clean SVGs + shadcn Buttons) */}
-                <div className="grid grid-cols-4 gap-2 pt-1">
+              <div className="p-4 border-t border-white/10 bg-space-900/40">
+                <div className="grid grid-cols-4 gap-2">
                   <Button
                     asChild
                     variant="cosmicOutline"
@@ -428,6 +378,7 @@ export function Navbar() {
                       href={siteConfig.links.github}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => trackContactIntent("github", { source: "navbar_drawer" })}
                       aria-label="GitHub Profile"
                     >
                       <svg
@@ -452,6 +403,7 @@ export function Navbar() {
                       href={siteConfig.links.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => trackContactIntent("linkedin", { source: "navbar_drawer" })}
                       aria-label="LinkedIn Profile"
                     >
                       <svg
@@ -474,6 +426,7 @@ export function Navbar() {
                   >
                     <a
                       href={`mailto:${siteConfig.email}`}
+                      onClick={() => trackContactIntent("email", { source: "navbar_drawer" })}
                       aria-label="Direct Email"
                     >
                       <Mail className="w-4 h-4 text-nebula-indigo" />
@@ -490,6 +443,7 @@ export function Navbar() {
                       href="https://wa.me/201096097617"
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => trackContactIntent("whatsapp", { source: "navbar_drawer" })}
                       aria-label="WhatsApp Direct"
                     >
                       <MessageCircle className="w-4 h-4 text-emerald-400" />
