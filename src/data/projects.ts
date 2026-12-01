@@ -114,8 +114,8 @@ export const projects: Project[] = [
       demo: "https://iqraa.live",
     },
     githubNotice: {
-      en: "Proprietary Commercial Startup (Codebase Private)",
-      ar: "مشروع ناشئ تجاري خاص (الكود غير معلن لأسباب تنافسية)",
+      en: "Private Commercial SaaS (Codebase Private)",
+      ar: "منصة تجارية خاصة (الكود غير معلن لأسباب تنافسية)",
     },
     pinned: true,
     featuredYear: "Jan 2026 – Present",
@@ -302,7 +302,7 @@ export const projects: Project[] = [
     gallery: [
       {
         id: "cockpit",
-        src: "/assets/projects/axpo-os.svg",
+        src: "/assets/projects/axpo-os/dashboard.png",
         title: { en: "AxpoOS Enterprise Cockpit", ar: "لوحة تحكم وإدارة العمليات السحابية AxpoOS" },
         caption: {
           en: "Executive telemetry overview, cloud infrastructure stats, and instant recruiter preview.",
@@ -402,7 +402,7 @@ export const projects: Project[] = [
     },
     pinned: true,
     featuredYear: "2025",
-    image: "/assets/projects/traxr.svg",
+    image: "/assets/projects/traxr/issues-list.png",
     highlights: {
       en: [
         "Architected multi-client live updates using Supabase Realtime postgres_changes channels.",
@@ -419,8 +419,17 @@ export const projects: Project[] = [
     },
     gallery: [
       {
+        id: "issues-list",
+        src: "/assets/projects/traxr/issues-list.png",
+        title: { en: "Traxr High-Density Issues List", ar: "قائمة المهام والتذاكر عالية الكثافة في Traxr" },
+        caption: {
+          en: "Keyboard-first issue triage with instant priority, status, and assignee filtering.",
+          ar: "فرز المهام السريع عبر اختصارات الكيبورد مع تصفية فورية للأولويات والحالات والمسؤولين.",
+        },
+      },
+      {
         id: "kanban",
-        src: "/assets/projects/traxr.svg",
+        src: "/assets/projects/traxr/kanban-board.png",
         title: { en: "Traxr Linear-Style Kanban Cockpit", ar: "لوحة مهام الكانبان واختصارات الكيبورد" },
         caption: {
           en: "Real-time sync, ⌘K command palette, and interactive drag-and-drop status lanes.",
@@ -877,7 +886,7 @@ export const projects: Project[] = [
     stack: ["Vanilla JS (SPA)", "Vite", "Tailwind CSS", "Node.js", "Express", "MongoDB Atlas"],
     category: "Full-Stack",
     links: {
-      demo: "http://b-labn.vercel.app",
+      demo: "https://b-labn.vercel.app",
       github: "https://github.com/dev-ahmed-ragab/b-Labn",
     },
     pinned: false,

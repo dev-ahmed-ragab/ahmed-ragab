@@ -128,8 +128,8 @@ export const projectDossiers: Record<string, ProjectDossier> = {
     links: {
       demo: "https://iqraa.live",
       githubNotice: {
-        en: "Proprietary Commercial Startup — Private Codebase",
-        ar: "مشروع ناشئ تجاري خاص — الكود غير معلن لأسباب تنافسية",
+        en: "Private Commercial SaaS — Private Codebase",
+        ar: "منصة تجارية خاصة — الكود غير معلن لأسباب تنافسية",
       },
     },
     metrics: [
@@ -745,7 +745,7 @@ export interface CrmDeal {
       },
       {
         id: "cockpit",
-        src: "/assets/projects/axpo-os.svg",
+        src: "/assets/projects/axpo-os/dashboard.png",
         title: { en: "Enterprise Cockpit Architecture View", ar: "منظر المعمارية العامة للوحة آكس بو أو إس" },
         caption: {
           en: "Multi-domain cockpit view encompassing 11 operational subsystems with unified telemetry.",
@@ -791,7 +791,7 @@ export interface CrmDeal {
     category: "Flagship Tool",
     year: "2026",
     status: { en: "Open-Source Flagship & Live on Vercel", ar: "مشروع رائد مفتوح المصدر ومتاح على Vercel" },
-    heroImage: "/assets/projects/traxr.svg",
+    heroImage: "/assets/projects/traxr/issues-list.png",
     links: {
       demo: "https://traxr.vercel.app",
       github: "https://github.com/dev-ahmed-ragab/traxr",
@@ -1023,8 +1023,17 @@ create policy "issues_select_member" on public.issues
     ],
     gallery: [
       {
+        id: "issues-list",
+        src: "/assets/projects/traxr/issues-list.png",
+        title: { en: "High-Density Engineering Issues List", ar: "قائمة المهام والتذاكر عالية الكثافة" },
+        caption: {
+          en: "Keyboard-first issue triage with instant priority, status, and assignee filtering.",
+          ar: "فرز المهام السريع عبر اختصارات الكيبورد مع تصفية فورية للأولويات والحالات والمسؤولين.",
+        },
+      },
+      {
         id: "kanban",
-        src: "/assets/projects/traxr.svg",
+        src: "/assets/projects/traxr/kanban-board.png",
         title: { en: "Linear-Style Kanban & Command Palette View", ar: "لوحة الكانبان وقائمة الأوامر السريعة" },
         caption: {
           en: "High-density issue board with sub-100ms sync and keyboard navigation.",

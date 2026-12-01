@@ -69,12 +69,12 @@ export const experiences: ExperienceItem[] = [
     },
     type: "Founder",
     badge: {
-      en: "Flagship Startup",
-      ar: "مشروع ريادي",
+      en: "Production SaaS",
+      ar: "منصة SaaS إنتاجية",
     },
     description: {
-      en: "Founded and shipped an AI-powered multi-tenant EdTech SaaS. Serves 1,000+ university students with sub-second API latency.",
-      ar: "أسست وأطلقت منصة SaaS تعليمية بالذكاء الاصطناعي متعددة المستأجرين. تخدم أكثر من 1,000 طالب جامعي باستجابة أقل من ثانية.",
+      en: "Architected and shipped an AI-powered multi-tenant EdTech SaaS serving 1,000+ university students with sub-second API latency.",
+      ar: "هندست وأطلقت منصة SaaS تعليمية بالذكاء الاصطناعي متعددة المستأجرين. تخدم أكثر من 1,000 طالب جامعي باستجابة أقل من ثانية.",
     },
     achievements: {
       en: [

@@ -89,8 +89,8 @@ export const experienceCaseStudies: ExperienceCaseStudy[] = [
       ar: "منصة إقرأ — منظومة الذكاء الأكاديمي وجاهزية المواهب السحابية",
     },
     client: {
-      en: "Iqraa Platform (iqraa.live) · Flagship Startup",
-      ar: "Iqraa Platform (iqraa.live) · شركة ناشئة رائدة",
+      en: "Iqraa Platform (iqraa.live) · Production EdTech SaaS",
+      ar: "Iqraa Platform (iqraa.live) · منصة SaaS تعليمية",
     },
     role: {
       en: "Full-Stack Product Engineer",
