@@ -21,7 +21,7 @@ export function JsonLd({ locale }: JsonLdProps) {
       "Ahmed Ragab Abdelkareem",
     ],
     url: baseUrl,
-    image: `${baseUrl}/assets/astronaut.jpg`,
+    image: `${baseUrl}/assets/og-preview.jpg`,
     jobTitle: isArabic ? siteConfig.role.ar : siteConfig.role.en,
     worksFor: {
       "@type": "Organization",

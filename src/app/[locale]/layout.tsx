@@ -92,7 +92,7 @@ export async function generateMetadata({
       type: "website",
       images: [
         {
-          url: `${baseUrl}/assets/astronaut.jpg`,
+          url: `${baseUrl}/assets/og-preview.jpg`,
           width: 1200,
           height: 630,
           alt: `${siteConfig.name} — ${isArabic ? siteConfig.role.ar : siteConfig.role.en}`,
@@ -104,7 +104,7 @@ export async function generateMetadata({
       title,
       description,
       creator: siteConfig.socials.twitterHandle,
-      images: [`${baseUrl}/assets/astronaut.jpg`],
+      images: [`${baseUrl}/assets/og-preview.jpg`],
     },
     robots: {
       index: true,
