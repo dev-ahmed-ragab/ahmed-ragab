@@ -22,18 +22,23 @@ export function TransparentCosmicVideo({
     const canvas = canvasRef.current;
     if (!video || !canvas) return;
 
-    let animId: number;
+    let animId = 0;
     let isCancelled = false;
     let renderedFrame = false;
+    let isVisible = true;
+    let idleHandle: number | null = null;
+    let timeoutHandle: ReturnType<typeof setTimeout> | null = null;
 
-    // Set initial canvas resolution to match video aspect ratio (856x1072)
-    canvas.width = 856;
-    canvas.height = 1072;
+    // Set initial canvas resolution to match video aspect ratio (428x536 on compact, 856x1072 on desktop)
+    const isCompact = window.innerWidth < 768;
+    canvas.width = isCompact ? 428 : 856;
+    canvas.height = isCompact ? 536 : 1072;
 
     const setupCanvas = () => {
       if (video.videoWidth && video.videoHeight) {
-        canvas.width = video.videoWidth;
-        canvas.height = video.videoHeight;
+        const scale = isCompact ? 0.5 : 1;
+        canvas.width = Math.round(video.videoWidth * scale);
+        canvas.height = Math.round(video.videoHeight * scale);
       }
     };
 
@@ -132,7 +137,7 @@ export function TransparentCosmicVideo({
     const ctx2d = !useWebGL ? canvas.getContext("2d", { willReadFrequently: true }) : null;
 
     const renderLoop = () => {
-      if (isCancelled) return;
+      if (isCancelled || !isVisible || document.hidden) return;
 
       if (video.readyState >= 2) {
         if (useWebGL && gl && texture && program) {
@@ -174,13 +179,48 @@ export function TransparentCosmicVideo({
       animId = requestAnimationFrame(renderLoop);
     };
 
-    // Ensure video is playing
-    video.play().catch(() => {});
-    animId = requestAnimationFrame(renderLoop);
+    const startVideoAndLoop = () => {
+      if (isCancelled) return;
+      video.src = src;
+      video.load();
+      video.play().catch(() => {});
+      cancelAnimationFrame(animId);
+      animId = requestAnimationFrame(renderLoop);
+    };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible && video.src) {
+          video.play().catch(() => {});
+          cancelAnimationFrame(animId);
+          animId = requestAnimationFrame(renderLoop);
+        } else {
+          video.pause();
+          cancelAnimationFrame(animId);
+        }
+      },
+      { threshold: 0.05 }
+    );
+    io.observe(canvas);
+
+    // Defer 782 KB video download until after initial LCP/hydration so WebP poster loads fast
+    if ("requestIdleCallback" in window) {
+      idleHandle = window.requestIdleCallback(startVideoAndLoop, { timeout: 600 });
+    } else {
+      timeoutHandle = setTimeout(startVideoAndLoop, 300);
+    }
 
     return () => {
       isCancelled = true;
       cancelAnimationFrame(animId);
+      io.disconnect();
+      if (idleHandle !== null && "cancelIdleCallback" in window) {
+        window.cancelIdleCallback(idleHandle);
+      }
+      if (timeoutHandle !== null) {
+        clearTimeout(timeoutHandle);
+      }
       video.removeEventListener("loadedmetadata", setupCanvas);
       video.removeEventListener("canplay", setupCanvas);
       if (gl) {
@@ -190,7 +230,7 @@ export function TransparentCosmicVideo({
         if (program) gl.deleteProgram(program);
       }
     };
-  }, []);
+  }, [src]);
 
   return (
     <div className={`relative flex items-center justify-center ${className}`}>
@@ -201,12 +241,10 @@ export function TransparentCosmicVideo({
       */}
       <video
         ref={videoRef}
-        src={src}
-        autoPlay
         loop
         muted
         playsInline
-        preload="auto"
+        preload="none"
         className="absolute inset-0 w-full h-full opacity-0 pointer-events-none -z-50"
       />
 

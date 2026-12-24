@@ -41,13 +41,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const isAr = locale === "ar";
-  const title = `${project.title[isAr ? "ar" : "en"]} | ${siteConfig.name}`;
+  const pageTitle = project.title[isAr ? "ar" : "en"];
+  const ogTitle = `${pageTitle} | ${siteConfig.name}`;
   const description = project.subtitle[isAr ? "ar" : "en"];
   const baseUrl = siteConfig.url.replace(/\/$/, "");
   const canonicalUrl = `${baseUrl}/${locale}/projects/${slug}`;
 
   return {
-    title,
+    title: pageTitle,
     description,
     keywords: [
       ...siteConfig.keywords[isAr ? "ar" : "en"],
@@ -70,7 +71,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       },
     },
     openGraph: {
-      title,
+      title: ogTitle,
       description,
       url: canonicalUrl,
       siteName: siteConfig.name,
@@ -89,7 +90,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: ogTitle,
       description,
       images: [
         project.heroImage.startsWith("http")

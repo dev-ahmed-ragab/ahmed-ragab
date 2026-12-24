@@ -37,7 +37,7 @@ export function ContactSection() {
   const [selectedTopic, setSelectedTopic] = useState<string>("");
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [statusMessage, setStatusMessage] = useState("");
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState<"primary" | "secondary" | null>(null);
 
   const topicPresets = [
     {
@@ -70,16 +70,16 @@ export function ContactSection() {
     }));
   };
 
-  const handleCopyEmail = async (e: React.MouseEvent) => {
+  const handleCopyEmail = async (e: React.MouseEvent, targetEmail: string, kind: "primary" | "secondary") => {
     e.preventDefault();
     e.stopPropagation();
     try {
-      await navigator.clipboard.writeText(siteConfig.email);
-      setCopiedEmail(true);
-      trackContactIntent("email", { action: "copied_to_clipboard" });
-      setTimeout(() => setCopiedEmail(false), 2500);
+      await navigator.clipboard.writeText(targetEmail);
+      setCopiedEmail(kind);
+      trackContactIntent("email", { action: "copied_to_clipboard", email: targetEmail });
+      setTimeout(() => setCopiedEmail(null), 2500);
     } catch {
-      setCopiedEmail(false);
+      setCopiedEmail(null);
     }
   };
 
@@ -131,7 +131,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative py-14 sm:py-28 px-4 sm:px-6 lg:px-8 w-full z-10 overflow-hidden"
+      className="relative pt-14 pb-24 sm:py-24 px-4 sm:px-6 lg:px-8 w-full z-10 overflow-hidden"
     >
       {/* Subtle Ambient Nebula Glows */}
       <div className="absolute top-1/2 start-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[600px] h-[320px] sm:h-[600px] bg-cyan-500/5 rounded-full blur-[100px] sm:blur-[140px] pointer-events-none" />
@@ -163,8 +163,8 @@ export function ContactSection() {
           {/* Subtitle */}
           <p className="text-sm sm:text-base lg:text-lg text-slate-300 max-w-2xl leading-relaxed font-normal">
             {isAr
-              ? "متاح للعمل عن بُعد، وتطوير المنتجات، والاستشارات التقنية."
-              : "Open to remote roles, startup MVPs, and technical consulting."}
+              ? "متاح للعمل عن بُعد (بارت تايم / تعاقدات) وفرص تطوير المنتجات والاستشارات التقنية."
+              : "Open to remote part-time & contract roles, flexible full-time, and startup MVPs."}
           </p>
         </div>
 
@@ -188,8 +188,8 @@ export function ContactSection() {
               <div className="absolute top-0 inset-x-8 h-[1px] bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent pointer-events-none" />
 
               <div className="space-y-5">
-                {/* 1. Direct Email Row */}
-                <div className="space-y-2 pb-4 border-b border-white/[0.08]">
+                {/* 1. Direct Email Row (Primary + Secondary) */}
+                <div className="space-y-2.5 pb-4 border-b border-white/[0.08]">
                   <div className="flex items-center justify-between gap-3">
                     <span className={`text-xs ${isAr ? "font-sans" : "font-mono uppercase tracking-wider"} font-semibold text-cyan-300 flex items-center gap-2`}>
                       <Mail className="w-4 h-4 text-cyan-400 shrink-0" />
@@ -198,11 +198,11 @@ export function ContactSection() {
 
                     <button
                       type="button"
-                      onClick={handleCopyEmail}
-                      className={`inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-lg text-xs ${isAr ? "font-sans" : "font-mono"} bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 hover:text-white border border-white/10 transition-colors cursor-pointer shrink-0`}
-                      title="Copy email address"
+                      onClick={(e) => handleCopyEmail(e, siteConfig.email, "primary")}
+                      className={`inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-lg text-xs ${isAr ? "font-sans" : "font-mono"} bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 hover:text-white border border-white/10 transition-colors cursor-pointer shrink-0`}
+                      title="Copy primary email address"
                     >
-                      {copiedEmail ? (
+                      {copiedEmail === "primary" ? (
                         <>
                           <Check className="w-3.5 h-3.5 text-emerald-400" />
                           <span className="text-emerald-400 font-bold">{isAr ? "تم النسخ" : "Copied!"}</span>
@@ -218,12 +218,35 @@ export function ContactSection() {
 
                   <a
                     href={`mailto:${siteConfig.email}`}
-                    onClick={() => trackContactIntent("email", { action: "clicked_mailto" })}
-                    className="min-h-[44px] text-base sm:text-lg font-mono font-bold text-white hover:text-cyan-300 transition-colors flex items-center justify-between gap-2 break-all py-1"
+                    onClick={() => trackContactIntent("email", { action: "clicked_mailto", email: siteConfig.email })}
+                    className="min-h-[40px] text-sm sm:text-base font-mono font-bold text-white hover:text-cyan-300 transition-colors flex items-center justify-between gap-2 break-all py-0.5"
                   >
                     <span>{siteConfig.email}</span>
                     <ArrowUpRight className="w-4 h-4 text-cyan-400 shrink-0" />
                   </a>
+
+                  <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-white/[0.05]">
+                    <a
+                      href={`mailto:${siteConfig.secondaryEmail}`}
+                      onClick={() => trackContactIntent("email", { action: "clicked_mailto_secondary", email: siteConfig.secondaryEmail })}
+                      className="text-xs font-mono text-slate-300 hover:text-cyan-300 transition-colors break-all"
+                    >
+                      {siteConfig.secondaryEmail}
+                    </a>
+                    <button
+                      type="button"
+                      onClick={(e) => handleCopyEmail(e, siteConfig.secondaryEmail, "secondary")}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-mono bg-white/[0.03] hover:bg-white/[0.08] text-slate-400 hover:text-white border border-white/10 transition-colors cursor-pointer shrink-0"
+                      title="Copy secondary email address"
+                    >
+                      {copiedEmail === "secondary" ? (
+                        <Check className="w-3 h-3 text-emerald-400" />
+                      ) : (
+                        <Copy className="w-3 h-3" />
+                      )}
+                      <span>{copiedEmail === "secondary" ? (isAr ? "نسخ" : "Copied") : (isAr ? "نسخ" : "Copy")}</span>
+                    </button>
+                  </div>
                 </div>
 
                 {/* 2. Compact 3-Column Social Quick Pills (WhatsApp, LinkedIn, GitHub) */}

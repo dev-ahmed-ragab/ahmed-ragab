@@ -5,13 +5,13 @@
     "skills": "Skills",
     "contact": "Contact",
     "resume": "Resume",
-    "status": "Available Full-Time / Part-Time Remote"
+    "status": "Available Part-Time / Contract Remote"
   },
   "hero": {
-    "badge": "Available Full-Time / Part-Time Remote",
-    "tagline": "Full-Stack & Frontend Product Engineer",
+    "badge": "Available Part-Time / Contract Remote",
+    "tagline": "Frontend & Full-Stack Product Engineer",
     "headline": "I build products that scale.",
-    "subheadline": "Lead Product Engineer behind Iqraa — an AI EdTech SaaS with 1,000+ active students. I specialize in Next.js, TypeScript, and distributed systems.",
+    "subheadline": "Frontend & Full-Stack Engineer shipping React, Next.js & TypeScript SaaS products — including Iqraa.live.",
     "ctaProjects": "See My Work",
     "ctaResume": "Download CV",
     "ctaContact": "Contact Me",
@@ -110,11 +110,11 @@
   "contact": {
     "badge": "Contact",
     "title": "Let's work together.",
-    "description": "Open to remote full-stack roles, contracts, and technical consulting.",
+    "description": "Open to remote part-time, contract, and flexible full-stack/frontend roles.",
     "emailLabel": "Email",
     "locationLabel": "Location",
     "statusLabel": "Status",
-    "statusValue": "🟢 Open for remote contracts & roles",
+    "statusValue": "🟢 Open for remote part-time & contract roles",
     "sendEmail": "Send Email",
     "downloadCv": "Download Resume (PDF)",
     "connectLinkedIn": "LinkedIn",

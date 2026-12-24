@@ -229,8 +229,8 @@ export function CosmicAssistantModal() {
           id: (Date.now() + 1).toString(),
           role: "assistant",
           content: isAr
-            ? "أحمد رجب هو مهندس منتجات برمجية متكامل (Full-Stack & Frontend Product Engineer)، يدرس هندسة الميكاترونكس وهو المهندس الرئيسي لمنصة «إقرأ» للذكاء الاصطناعي. متاح حالياً للعمل عن بُعد (دوام كامل / جزئي)، ويمكنك التواصل معه مباشرة عبر: ahmedragab.pro@outlook.com."
-            : "Ahmed Ragab is a Full-Stack & Frontend Product Engineer who built Iqraa.live end-to-end. He is available Full-Time / Part-Time Remote at ahmedragab.pro@outlook.com.",
+            ? "أحمد رجب هو مهندس واجهات ومنتجات برمجية (Frontend & Full-Stack Product Engineer)، يدرس هندسة الميكاترونكس وهو المهندس الرئيسي لمنصة «إقرأ» للذكاء الاصطناعي. متاح حالياً للعمل عن بُعد (بارت تايم / تعاقدات)، ويمكنك التواصل معه مباشرة عبر: ahmed.ragab.tech@gmail.com أو ahmedragab.pro@outlook.com."
+            : "Ahmed Ragab is a Frontend & Full-Stack Product Engineer who built Iqraa.live end-to-end. He is available for Part-Time / Contract Remote roles at ahmed.ragab.tech@gmail.com or ahmedragab.pro@outlook.com.",
           isStreaming: false,
         },
       ]);
@@ -277,12 +277,12 @@ export function CosmicAssistantModal() {
     <>
       {/* Floating Trigger Button (Compact single-line pill on desktop, 44px orb on mobile; hidden when mobile drawer or modal is open) */}
       {!isMobileDrawerOpen && !isOpen && (
-        <div className="fixed bottom-3 end-3 sm:bottom-4 sm:end-4 z-40">
+        <div className="fixed bottom-3.5 end-3.5 sm:bottom-4 sm:end-4 z-40">
           <motion.button
             onClick={() => setIsOpen(true)}
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.95 }}
-            className="relative flex items-center justify-center gap-2 w-11 h-11 sm:w-auto sm:h-10 sm:px-3.5 rounded-full bg-space-950/90 hover:bg-space-900 border border-cyan-500/40 hover:border-cyan-400 shadow-[0_0_16px_rgba(6,182,212,0.25)] backdrop-blur-2xl text-white transition-all cursor-pointer group"
+            className="relative flex items-center justify-center gap-2 w-10 h-10 sm:w-auto sm:h-10 sm:px-3.5 rounded-full bg-space-950/90 hover:bg-space-900 border border-cyan-500/40 hover:border-cyan-400 shadow-[0_0_16px_rgba(6,182,212,0.25)] backdrop-blur-2xl text-white transition-all cursor-pointer group"
             aria-label={isAr ? "تحدث مع «رائد»" : "Chat with Raed"}
             title={isAr ? "تحدث مع «رائد»" : "Chat with Raed"}
           >

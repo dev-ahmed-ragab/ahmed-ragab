@@ -811,9 +811,16 @@ export function ProjectDossierView({
 
           <div className="flex flex-wrap items-center justify-center gap-3">
             <a
-              href="mailto:ahmedragab.pro@outlook.com"
+              href="mailto:ahmed.ragab.tech@gmail.com"
               onClick={() => trackContactIntent("email", { source: "project_dossier", project: project.title.en })}
               className="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold text-sm shadow-lg shadow-cyan-500/25 hover:brightness-110 transition-all"
+            >
+              ahmed.ragab.tech@gmail.com
+            </a>
+            <a
+              href="mailto:ahmedragab.pro@outlook.com"
+              onClick={() => trackContactIntent("email", { source: "project_dossier_secondary", project: project.title.en })}
+              className="px-5 py-3 rounded-xl bg-white/5 border border-white/15 text-slate-300 hover:text-white font-medium text-sm transition-colors"
             >
               ahmedragab.pro@outlook.com
             </a>

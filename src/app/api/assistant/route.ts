@@ -8,9 +8,9 @@ const SYSTEM_PROMPT = `أنت «رائد» (Raed) — المساعد الذكي 
 
 من هو أحمد رجب؟ (معلومات دقيقة وأساسية):
 • الاسم: أحمد رجب عبد الكريم (Ahmed Ragab Abdelkareem).
-• الهوية المهنية: مهندس منتجات برمجية متكامل وواجهات أمامية (Full-Stack & Frontend Product Engineer).
+• الهوية المهنية: مهندس واجهات أمامية ومنتجات برمجية متكامل (Frontend & Full-Stack Product Engineer).
 • التعليم: يدرس هندسة الميكاترونكس بكلية الهندسة، جامعة المنوفية (2023 – 2028). يجمع بين التفكير الرياضي والتحكم الهندسي المعقد، وبين بناء برمجيات ويب سحابية حديثة فائقة السرعة.
-• الحالة المهنية: 🟢 متاح ومستعد للتعاقدات الدولية وفرص العمل عن بُعد (Available Full-Time / Part-Time Remote).
+• الحالة المهنية: 🟢 متاح ومستعد لفرص العمل الجزئي (Part-Time) والتعاقدات عن بُعد (Available Part-Time / Contract Remote — Open to Flexible Full-Time).
 • المهارات والتك ستوك:
   - الواجهات (Frontend): Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS, Framer Motion, shadcn/ui.
   - السيرفرات وقواعد البيانات (Backend & Data): Node.js, Express, Supabase, PostgreSQL, MongoDB, Docker, RESTful APIs.
@@ -21,7 +21,7 @@ const SYSTEM_PROMPT = `أنت «رائد» (Raed) — المساعد الذكي 
   3. منصة مَهام لإدارة المدارس (Maham / Apptraction): تطوير الواجهات التفاعلية ومحرك بناء وتصدير مستندات PDF المتقدمة وتغليف الديسكتوب بـ Electron (عقد مؤسسي خاضع لـ NDA).
   4. سكاي سكريبرز (Skyscrapers): بوابة تسويق عقاري احترافية بمعمارية WordPress و PHP متقدمة ونظام تصنيف تلقائي للعملاء.
 • قنوات التواصل المباشرة:
-  - البريد الإلكتروني: ahmedragab.pro@outlook.com
+  - البريد الإلكتروني الأساسي: ahmed.ragab.tech@gmail.com (والبديل: ahmedragab.pro@outlook.com)
   - واتساب/هاتف: (+20) 01096097617
   - جيت هاب: https://github.com/dev-ahmed-ragab
   - لينكد إن: https://www.linkedin.com/in/ahmed-ragab-pro/
@@ -72,11 +72,11 @@ function generateSmartFallback(userQuery: string): string {
       query.includes("تعاقد") ||
       query.includes("remote")
     ) {
-      return "نعم، أحمد رجب متاح حالياً للتعاقدات وفرص التوظيف عن بُعد (Full-Stack / Frontend Engineer).\n\nيمكنك التواصل معه مباشرة عبر البريد: ahmedragab.pro@outlook.com أو واتساب: (+20) 01096097617، أو تحميل سيرته الذاتية من زر التحميل بالأعلى.";
+      return "نعم، أحمد رجب متاح حالياً لفرص البارت تايم (Part-Time) والتعاقدات عن بُعد (Frontend / Full-Stack Engineer).\n\nيمكنك التواصل معه مباشرة عبر البريد: ahmed.ragab.tech@gmail.com (أو ahmedragab.pro@outlook.com) أو واتساب: (+20) 01096097617، أو تحميل سيرته الذاتية من زر التحميل بالأعلى.";
     }
 
     if (query.includes("cv") || query.includes("سيرة") || query.includes("سي في") || query.includes("resume")) {
-      return "يمكنك تحميل السيرة الذاتية الرسمية لأحمد رجب (PDF) مباشرة من زر «تحميل السيرة الذاتية» أعلى الصفحة، أو مراسلته عبر: ahmedragab.pro@outlook.com.";
+      return "يمكنك تحميل السيرة الذاتية الرسمية لأحمد رجب (PDF) مباشرة من زر «تحميل السيرة الذاتية» أعلى الصفحة، أو مراسلته عبر: ahmed.ragab.tech@gmail.com أو ahmedragab.pro@outlook.com.";
     }
 
     if (
@@ -87,7 +87,7 @@ function generateSmartFallback(userQuery: string): string {
       query.includes("واتساب") ||
       query.includes("لينكد")
     ) {
-      return "يمكنك التواصل مع أحمد رجب عبر القنوات التالية:\n\n• البريد: ahmedragab.pro@outlook.com\n• واتساب: (+20) 01096097617\n• لينكد إن: linkedin.com/in/ahmed-ragab-pro\n• جيت هاب: github.com/dev-ahmed-ragab";
+      return "يمكنك التواصل مع أحمد رجب عبر القنوات التالية:\n\n• البريد الأساسي: ahmed.ragab.tech@gmail.com\n• البريد البديل: ahmedragab.pro@outlook.com\n• واتساب: (+20) 01096097617\n• لينكد إن: linkedin.com/in/ahmed-ragab-pro\n• جيت هاب: github.com/dev-ahmed-ragab";
     }
 
     return "أهلاً بك! أنا «رائد»، المساعد الذكي للمهندس أحمد رجب. يسعدني إجابتك عن أي تفاصيل تخص مشاريع أحمد (مثل منصة إقرأ أو برو هيلث)، خلفيته الهندسية في الميكاترونكس، أو جاهزيته للعمل والتعاقدات عن بُعد. تفضل بسؤالك!";
@@ -106,7 +106,7 @@ function generateSmartFallback(userQuery: string): string {
     }
 
     if (query.includes("hire") || query.includes("available") || query.includes("contract") || query.includes("job") || query.includes("remote")) {
-      return "Yes! Ahmed is available for global remote full-stack / frontend contracts and roles.\n\nYou can reach him directly at ahmedragab.pro@outlook.com or WhatsApp: (+20) 01096097617.";
+      return "Yes! Ahmed is available for remote Part-Time and Contract roles (Frontend / Full-Stack Engineer), and open to flexible remote full-time opportunities.\n\nYou can reach him directly at ahmed.ragab.tech@gmail.com (or ahmedragab.pro@outlook.com) or WhatsApp: (+20) 01096097617.";
     }
 
     return "Hello! I am Raed, Ahmed Ragab's AI assistant. Ask me anything about Ahmed's background, flagship projects (like Iqraa SaaS), or remote contract availability!";
@@ -211,7 +211,7 @@ export async function POST(req: Request) {
     console.error("Assistant route handler error:", error);
     return NextResponse.json({
       reply:
-        "أحمد رجب هو مهندس منتجات برمجية متكامل (Full-Stack & Frontend Product Engineer)، يدرس هندسة الميكاترونكس وهو المهندس الرئيسي لمنصة «إقرأ» للذكاء الاصطناعي. متاح حالياً للعمل عن بُعد (دوام كامل / جزئي) ويمكنك مراسلته على: ahmedragab.pro@outlook.com.",
+        "أحمد رجب هو مهندس واجهات ومنتجات برمجية (Frontend & Full-Stack Product Engineer)، يدرس هندسة الميكاترونكس وهو المهندس الرئيسي لمنصة «إقرأ» للذكاء الاصطناعي. متاح حالياً للعمل عن بُعد (بارت تايم / تعاقدات) ويمكنك مراسلته على: ahmed.ragab.tech@gmail.com أو ahmedragab.pro@outlook.com.",
     });
   }
 }

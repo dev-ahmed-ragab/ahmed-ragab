@@ -76,8 +76,8 @@ export function SkillsSection() {
         </div>
 
         {/* Sleek Floating Filter Navigation Dock */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-5 sm:mb-4 z-20 w-full">
-          <div className="inline-flex flex-wrap items-center justify-center gap-1.5 p-1.5 sm:p-1 rounded-2xl sm:rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-xl shadow-lg max-w-full">
+        <div className="flex items-center justify-center mb-5 sm:mb-4 z-20 w-full">
+          <div className="inline-flex flex-nowrap items-center justify-center gap-1 sm:gap-1.5 p-1 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-xl shadow-lg max-w-full overflow-x-auto">
             {categoryTabs.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeCategory === tab.id;
@@ -89,13 +89,13 @@ export function SkillsSection() {
                     setActiveCategory(tab.id);
                     setHoveredSkill(null);
                   }}
-                  className={`min-h-[38px] sm:min-h-0 flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-300 ${
+                  className={`min-h-[36px] sm:min-h-0 flex items-center gap-1 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-medium transition-all duration-300 whitespace-nowrap ${
                     isActive
                       ? "bg-white/15 text-white shadow-[0_0_15px_rgba(255,255,255,0.2)] border border-white/20"
                       : "text-slate-400 hover:text-slate-200 hover:bg-white/[0.05]"
                   }`}
                 >
-                  <Icon className={`w-3.5 h-3.5 ${isActive ? "text-cyan-300" : "text-slate-400"}`} />
+                  <Icon className={`w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 ${isActive ? "text-cyan-300" : "text-slate-400"}`} />
                   <span>{tab.label}</span>
                 </button>
               );

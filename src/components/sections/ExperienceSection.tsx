@@ -218,13 +218,13 @@ export function ExperienceSection() {
     <section
       ref={sectionRef}
       id="experience"
-      className="relative py-14 sm:py-28 px-4 sm:px-6 lg:px-8 w-full bg-transparent z-10"
+      className="relative py-12 sm:py-20 px-4 sm:px-6 lg:px-8 w-full bg-transparent z-10"
     >
       <div className="max-w-6xl mx-auto relative z-10 w-full">
         {/* ================================================================= */}
         {/* SECTION HEADER: Pure Editorial Grand Header (Dina Khedr Style)    */}
         {/* ================================================================= */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 sm:mb-20">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8 sm:mb-14">
           <div className="flex flex-col items-start space-y-3 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.06] backdrop-blur-md font-mono text-xs font-semibold text-violet-300 uppercase tracking-wider">
               <History className="w-3.5 h-3.5 text-cyan-400" />
@@ -376,9 +376,9 @@ export function ExperienceSection() {
                       </p>
 
                       {/* Claim badge */}
-                      <div className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full text-[11px] sm:text-xs font-mono font-medium bg-white/[0.06] text-slate-300 backdrop-blur-sm">
-                        <span style={{ color: config.accentColor }}>·</span>
-                        <span className="line-clamp-1 sm:line-clamp-none">{config.claim[locale]}</span>
+                      <div className="inline-flex items-start sm:items-center gap-2 self-start px-3 py-1.5 sm:py-1 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-mono font-medium bg-white/[0.06] text-slate-300 backdrop-blur-sm">
+                        <span className="shrink-0 mt-0.5 sm:mt-0" style={{ color: config.accentColor }}>·</span>
+                        <span>{config.claim[locale]}</span>
                       </div>
 
                       {/* "Read the case study →" Direct Link (Opens Dedicated Page) */}

@@ -139,7 +139,7 @@ export const projectDossiers: Record<string, ProjectDossier> = {
         description: { en: "Undergraduates actively enrolled across structured modules", ar: "طلاب ملتحقون بالمنظومة في مختلف المواد" },
       },
       {
-        value: "< 2.0s",
+        value: "< 1.0s",
         label: { en: "Query Latency", ar: "زمن استجابة الاستعلامات" },
         description: { en: "Sub-second database queries & fast edge-rendered SSR", ar: "استعلامات سريعة وتصيير على شبكة الحافة" },
       },

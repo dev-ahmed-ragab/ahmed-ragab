@@ -49,7 +49,13 @@ export async function POST(req: Request) {
     const safeMessage = escapeHtml(message);
 
     const resendApiKey = process.env.RESEND_API_KEY;
-    const recipientEmail = process.env.CONTACT_TO_EMAIL || "ahmedragab.pro@outlook.com";
+    const rawRecipients =
+      process.env.CONTACT_TO_EMAIL ||
+      "ahmed.ragab.tech@gmail.com,ahmedragab.pro@outlook.com";
+    const recipientEmails = rawRecipients
+      .split(",")
+      .map((item) => item.trim())
+      .filter(Boolean);
 
     if (resendApiKey) {
       const res = await fetch("https://api.resend.com/emails", {
@@ -60,7 +66,7 @@ export async function POST(req: Request) {
         },
         body: JSON.stringify({
           from: "Portfolio Contact <onboarding@resend.dev>",
-          to: [recipientEmail],
+          to: recipientEmails,
           reply_to: email,
           subject: subject || `🚀 Portfolio Transmission from ${name}`,
           html: `

@@ -5,16 +5,16 @@ export const siteConfig = {
     ar: "أحمد رجب",
   },
   role: {
-    en: "Full-Stack & Frontend Product Engineer",
-    ar: "مهندس منتجات برمجية (Full-Stack & Frontend)",
+    en: "Frontend & Full-Stack Product Engineer",
+    ar: "مهندس واجهات ومنتجات برمجية (Frontend & Full-Stack)",
   },
   education: {
     en: "Mechatronics Engineering — Menoufia University (2023 – 2028)",
     ar: "بكالوريوس هندسة ميكاترونكس — كلية الهندسة، جامعة المنوفية (2023 – 2028)",
   },
   title: {
-    en: "Ahmed Ragab — Full-Stack & Frontend Product Engineer",
-    ar: "أحمد رجب — مهندس منتجات برمجية (Full-Stack & Frontend)",
+    en: "Ahmed Ragab — Frontend & Full-Stack Product Engineer",
+    ar: "أحمد رجب — مهندس واجهات ومنتجات برمجية (Frontend & Full-Stack)",
   },
   description: {
     en: "Full-Stack Product Engineer crafting scalable systems, high-performance web applications, and intuitive digital experiences across Next.js, TypeScript, and modern web architectures.",
@@ -22,7 +22,8 @@ export const siteConfig = {
   },
   url: "https://eng-ahmed-ragab.vercel.app",
   ogImage: "https://eng-ahmed-ragab.vercel.app/assets/astronaut.jpg",
-  email: "ahmedragab.pro@outlook.com",
+  email: "ahmed.ragab.tech@gmail.com",
+  secondaryEmail: "ahmedragab.pro@outlook.com",
   phone: "(+20) 01096097617",
   location: {
     en: "Menoufia / Cairo, Egypt (Available Globally Remote)",
@@ -31,8 +32,8 @@ export const siteConfig = {
   status: {
     availableForHire: true,
     badgeText: {
-      en: "Available Full-Time / Part-Time Remote",
-      ar: "متاح للعمل عن بُعد (دوام كامل / جزئي)",
+      en: "Available Part-Time / Contract Remote",
+      ar: "متاح للعمل عن بُعد (بارت تايم / تعاقد)",
     },
   },
   links: {

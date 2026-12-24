@@ -67,9 +67,9 @@ export function ProjectsSection() {
       {/* ================================================================= */}
       {/* 2. FOREGROUND CONTENT: 3-COLUMN IMPECCABLE PRODUCT SHOWCASE       */}
       {/* ================================================================= */}
-      <div className="relative z-10 py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+      <div className="relative z-10 py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         {/* Section Header */}
-        <div className="flex flex-col items-start mb-12 sm:mb-16 space-y-2">
+        <div className="flex flex-col items-start mb-8 sm:mb-12 space-y-2">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight drop-shadow-md">
             {t("title")}
           </h2>
@@ -136,11 +136,11 @@ export function ProjectsSection() {
 
                     {/* Text Details Area: Non-truncated Role Badge, Year, Title & Subtitle */}
                     <div className="p-4 sm:p-5 space-y-2.5 flex flex-col flex-grow">
-                      {/* Role & Year Metadata Row (Never truncated on mobile) */}
-                      <div className="flex flex-wrap items-center justify-between gap-1.5">
-                        <span className="text-[11px] font-mono font-bold text-cyan-300 bg-cyan-950/60 border border-cyan-500/35 px-2.5 py-0.5 rounded-full flex items-center gap-1.5 leading-snug">
+                      {/* Role & Year Metadata Row (Single-line alignment across cards) */}
+                      <div className="flex items-center justify-between gap-1.5 min-h-[26px]">
+                        <span className="text-[11px] font-mono font-bold text-cyan-300 bg-cyan-950/60 border border-cyan-500/35 px-2.5 py-0.5 rounded-full flex items-center gap-1.5 leading-snug max-w-[66%] min-w-0">
                           <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0" />
-                          <span>{project.role[locale]}</span>
+                          <span className="truncate">{project.role[locale]}</span>
                         </span>
 
                         <span className="text-[11px] font-mono text-slate-300 bg-white/5 border border-white/10 px-2.5 py-0.5 rounded-full shrink-0">
@@ -234,7 +234,7 @@ export function ProjectsSection() {
 
         {/* Load More Projects Toggle Button */}
         {projects.length > INITIAL_VISIBLE_COUNT && (
-          <div className="mt-12 sm:mt-16 text-center">
+          <div className="mt-8 sm:mt-12 text-center">
             <Button
               onClick={handleToggleLoadMore}
               variant="cosmicOutline"

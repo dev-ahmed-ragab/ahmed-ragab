@@ -38,16 +38,15 @@ export async function generateMetadata({
 
   if (!caseStudy) return {};
 
-  const title = isAr
-    ? `${caseStudy.title.ar} | ${siteConfig.name}`
-    : `${caseStudy.title.en} | ${siteConfig.name}`;
+  const pageTitle = isAr ? caseStudy.title.ar : caseStudy.title.en;
+  const ogTitle = `${pageTitle} | ${siteConfig.name}`;
   const description = isAr ? caseStudy.summary.ar : caseStudy.summary.en;
 
   return {
-    title,
+    title: pageTitle,
     description,
     openGraph: {
-      title,
+      title: ogTitle,
       description,
       images: [caseStudy.heroImage],
     },

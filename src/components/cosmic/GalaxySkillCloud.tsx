@@ -236,7 +236,8 @@ export function GalaxySkillCloud({
       const rect = container.getBoundingClientRect();
       width = Math.max(280, rect.width);
       height = Math.max(340, rect.height);
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const isCompact = width < 520;
+      const dpr = Math.min(window.devicePixelRatio || 1, isCompact ? 1.5 : 2);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -292,12 +293,12 @@ export function GalaxySkillCloud({
 
       // 3D -> 2D spherical projection from current rotated unit vector (px, py, pz)
       const isCompact = width < 520;
-      const radius = Math.min(width, height) * (isCompact ? 0.37 : 0.38);
+      const radius = Math.min(width, height) * (isCompact ? 0.40 : 0.38);
       const fov = radius * 2.8;
       const cx = width / 2;
       const cy = height / 2;
-      const minIcon = isCompact ? 20 : 34;
-      const iconRange = isCompact ? 12 : 16;
+      const minIcon = isCompact ? 19 : 34;
+      const iconRange = isCompact ? 11 : 16;
 
       for (const n of nodes) {
         const persp = fov / (fov - n.pz * radius);
@@ -389,8 +390,46 @@ export function GalaxySkillCloud({
         }
       }
 
-      // Draw skills sorted back-to-front
+      // Draw skills sorted back-to-front; track compact label boxes front-to-back to avoid overlap
       const order = nodes.map((_, idx) => idx).sort((a, b) => nodes[a].sz - nodes[b].sz);
+      const frontToBack = [...order].reverse();
+      const placedBoxes: { x1: number; y1: number; x2: number; y2: number }[] = [];
+      const visiblePillSet = new Set<number>();
+
+      for (const idx of frontToBack) {
+        const n = nodes[idx];
+        const isHover = idx === hoveredIdx;
+        const isConnected = hoveredIdx !== -1 && adj[hoveredIdx].has(idx);
+        const active = isNodeActive(idx);
+        const wantsPill =
+          active && (!isCompact || isHover || isConnected || n.sz > 0.12);
+        if (!wantsPill) continue;
+
+        if (!isCompact || isHover || isConnected) {
+          visiblePillSet.add(idx);
+          continue;
+        }
+
+        const depth = (n.sz + 1) / 2;
+        const fontSize = Math.max(8.5, Math.round(9 + depth * 1.2));
+        ctx.font = `500 ${fontSize}px ${theme.fontFamily}`;
+        const tw = ctx.measureText(n.name).width;
+        const padX = 5;
+        const pillH = 16;
+        const box = {
+          x1: n.sx - tw / 2 - padX - 4,
+          y1: n.sy + n.iconSize * 0.54 + 1,
+          x2: n.sx + tw / 2 + padX + 4,
+          y2: n.sy + n.iconSize * 0.54 + 3 + pillH + 3,
+        };
+        const overlaps = placedBoxes.some(
+          (b) => !(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2)
+        );
+        if (!overlaps) {
+          placedBoxes.push(box);
+          visiblePillSet.add(idx);
+        }
+      }
 
       for (const idx of order) {
         const n = nodes[idx];
@@ -399,7 +438,7 @@ export function GalaxySkillCloud({
         const isConnected = hoveredIdx !== -1 && adj[hoveredIdx].has(idx);
         const active = isNodeActive(idx);
 
-        let alpha = 0.16;
+        let alpha = 0.1;
         if (isHover) {
           alpha = 1.0;
         } else if (isConnected) {
@@ -451,14 +490,8 @@ export function GalaxySkillCloud({
           ctx.fillText(n.name.slice(0, 2).toUpperCase(), n.sx, n.sy);
         }
 
-        // Skill name pill underneath icon (on compact viewports, declutter by showing labels for front-facing or focused nodes)
-        const showPill =
-          !isCompact ||
-          isHover ||
-          isConnected ||
-          (active && n.sz > 0.05);
-
-        if (showPill) {
+        // Skill name pill underneath icon (filtered & collision-checked on compact viewports)
+        if (visiblePillSet.has(idx)) {
           const baseFont = isCompact ? 9 : 11;
           const fontSize = Math.max(8.5, Math.round(baseFont + depth * 1.4));
           ctx.font = `${isHover || isConnected ? 600 : 500} ${fontSize}px ${theme.fontFamily}`;
